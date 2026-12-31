@@ -6,7 +6,6 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#020b33;color:#fff;overflow-x:hidden}button{cursor:pointer}
-.floatDia{display:none}
 .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px #7dd3fc,18px -14px 0 -2px #7dd3fc,-18px -14px 0 -2px #fff,22px 10px 0 -2px #38bdf8,-22px 10px 0 -2px #7dd3fc,0 -24px 0 -2px #fff,0 24px 0 -2px #38bdf8;animation:spark 1.8s ease-out infinite;pointer-events:none;z-index:3}
 @keyframes spark{0%{transform:scale(.2);opacity:0}35%{opacity:1}100%{transform:scale(1.7);opacity:0}}
 #intro{position:fixed;inset:0;background:url('IMG-20261231-WA8044.jpg') center/cover;z-index:50;display:flex;align-items:center;justify-content:center;animation:introOut .8s 3.2s forwards}
@@ -18,13 +17,13 @@ body{background:#020b33;color:#fff;overflow-x:hidden}button{cursor:pointer}
 #welcome{font-family:Orbitron,Arial;font-size:36px;font-weight:900;letter-spacing:1px;min-height:46px;color:#e0f2fe}
 #welcome span{display:inline-block;animation:letterIn .5s both;text-shadow:0 0 12px #fff,0 0 28px #38bdf8,0 0 55px #2563eb}
 @keyframes letterIn{from{transform:translateY(-55px) scale(.4);opacity:0}}
-.logoWrap{position:relative;margin:26px 0 22px}
+.logoWrap{position:relative;margin:54px 0 50px}
 .logoWrap:before,.logoWrap:after{content:"";position:absolute;border-radius:50%;border:2px solid #38bdf866}
 .logoWrap:before{inset:-22px;border-top-color:#7dd3fc;border-bottom-color:#2563eb;animation:spin 7s linear infinite}
 .logoWrap:after{inset:-38px;border-left-color:#38bdf8;border-right-color:#1d4ed8;animation:spinR 11s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinR{to{transform:rotate(-360deg)}}
-.logoBig{position:relative;width:min(74vw,292px);aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;box-shadow:0 0 0 3px #0ea5e9,0 0 55px #0284c7}
+.logoBig{position:relative;width:min(66vw,255px);aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;box-shadow:0 0 0 3px #0ea5e9,0 0 55px #0284c7}
 .timeBox{width:min(84vw,318px);background:linear-gradient(#1d6fe0cc,#0b3fa8cc);border:1px solid #38bdf8;border-radius:14px;padding:12px 10px;box-shadow:0 0 28px #2563eb88}
 .timeBox small{font-size:14px}
 .timeBox b{font-family:Orbitron,Arial;font-size:29px;display:block;margin:3px 0}
