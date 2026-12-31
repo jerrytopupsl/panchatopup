@@ -5,13 +5,22 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#020b33;color:#fff}button{cursor:pointer}
+#intro{position:fixed;inset:0;background:#020b33;z-index:50;display:flex;align-items:center;justify-content:center;animation:introOut .8s 3s forwards}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+.logoBox{text-align:center;animation:zoom 1s}
+.logoBox .name{font-size:52px;font-weight:900;font-style:italic;text-shadow:0 0 20px #38bdf8}
+.logoBox .dia{font-size:95px;filter:drop-shadow(0 0 25px #0ea5e9)}
+.logoBox .sub{font-size:31px;font-weight:900;font-style:italic;color:#38bdf8}
+.logoBox small{letter-spacing:3px;font-size:11px}
+@keyframes zoom{from{transform:scale(.55);opacity:0}}
 #splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px;position:relative;overflow:hidden;background:radial-gradient(circle at 82% 58%,#0ea5e955,transparent 32%),radial-gradient(circle at 50% 0,#1d4ed866,transparent 55%),linear-gradient(#020617,#031554 60%,#020617)}
-#splash:before{content:"✦  ·  ✦     ·   ✦  ·     ✦";position:absolute;top:70px;left:0;right:0;color:#7dd3fc;letter-spacing:28px;opacity:.8}
-#splash h1{font-size:42px;font-style:italic;text-shadow:0 0 18px #38bdf8,0 0 42px #2563eb;animation:fade 1.2s}
-.logoBig{width:245px;height:245px;border:3px solid #38bdf8;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:24px 0;background:#020b33cc;box-shadow:0 0 0 12px #0ea5e922,0 0 55px #0284c7;animation:zoom 1s}
-.logoBig .name{font-size:39px;font-weight:900;font-style:italic}
-.logoBig .dia{font-size:62px;filter:drop-shadow(0 0 14px #38bdf8)}
-.logoBig .sub{color:#38bdf8;font-size:23px;font-weight:900;font-style:italic}
+#splash:before{content:"✦ · ✦ · ✦ · ✦ · ✦";position:absolute;top:65px;left:0;right:0;color:#7dd3fc;letter-spacing:24px;animation:tw 1.4s infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+#welcome{font-size:42px;font-style:italic;min-height:52px;text-shadow:0 0 18px #38bdf8,0 0 42px #2563eb}
+.logoBig{width:250px;height:250px;border:3px solid #38bdf8;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:22px 0;background:#020b33d9;box-shadow:0 0 0 12px #0ea5e922,0 0 55px #0284c7}
+.logoBig .name{font-size:40px;font-weight:900;font-style:italic}
+.logoBig .dia{font-size:64px;filter:drop-shadow(0 0 14px #38bdf8)}
+.logoBig .sub{color:#38bdf8;font-size:24px;font-weight:900;font-style:italic}
 .logoBig small{letter-spacing:2px;font-size:9px;margin-top:5px}
 .timeBox{background:#07598599;border:1px solid #38bdf8;border-radius:14px;padding:13px 28px}
 .timeBox b{font-size:31px;display:block}
@@ -19,8 +28,6 @@ body{background:#020b33;color:#fff}button{cursor:pointer}
 .count div{background:#1d4ed8;border-radius:9px;width:66px;padding:9px 0;box-shadow:0 0 18px #2563eb88}
 .count b{font-size:27px;display:block}.count small{font-size:11px}
 .enter{background:#2563eb;color:#fff;border:2px solid #7dd3fc;padding:14px 42px;font-size:19px;font-weight:bold;border-radius:7px;box-shadow:0 0 24px #2563eb}
-@keyframes zoom{from{transform:scale(.6);opacity:0}}
-@keyframes fade{from{opacity:0;transform:translateY(-25px)}}
 #store{display:none;min-height:100vh;background:radial-gradient(circle at 90% 12%,#0ea5e944,transparent 35%),linear-gradient(#020617,#031554 55%,#020617);padding-bottom:95px}
 .top{text-align:center;padding:9px;font-size:14px}.dot{color:#22c55e}
 header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px}
@@ -29,7 +36,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:8px
 .brand b{font-size:20px;font-style:italic}.brand span{display:block;color:#7dd3fc;font-size:14px}
 .dl{background:#2563eb;color:#fff;border:0;border-radius:7px;padding:12px 16px;font-weight:bold}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:10px 12px;position:sticky;top:0;background:#020b33ee;z-index:5}
-.tabs button{background:#0a2472;color:#fff;border:1px solid #1e40af;padding:10px 2px;font-weight:bold;clip-path:polygon(8% 0,100% 0,100% 82%,92% 100%,0 100%,0 18%)}
+.tabs button{background:#0a2472;color:#fff;border:1px solid #1e40af;padding:10px 2px;font-weight:bold;font-size:13px;clip-path:polygon(8% 0,100% 0,100% 82%,92% 100%,0 100%,0 18%)}
 .tabs button.on{background:#0284c7;box-shadow:inset 0 0 0 2px #bae6fd}
 .tabs i{display:block;font-style:normal;font-size:20px}
 .wrap{max-width:760px;margin:auto;padding:14px}
@@ -41,9 +48,9 @@ h2.big span{color:#38bdf8;display:block}
 .row{display:flex;gap:9px}input{flex:1;min-width:0;padding:14px;background:#020617;color:#fff;border:1px solid #2563eb;border-radius:6px;font-size:16px}
 .blue{background:#2563eb;color:#fff;border:0;padding:13px 18px;font-weight:bold;border-radius:6px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}
-.card{background:linear-gradient(#082a86,#041e63);border:1px solid #2563eb;text-align:center;padding:22px 10px 13px;clip-path:polygon(6% 0,100% 0,100% 95%,94% 100%,0 100%,0 5%)}
-.card .ic{font-size:57px;filter:drop-shadow(0 0 13px #38bdf8)}
-.card h3{font-size:27px;font-style:italic;margin-top:9px}
+.card{background:radial-gradient(circle at 50% 28%,#0ea5e955,transparent 42%),linear-gradient(#082a86,#041e63);border:1px solid #2563eb;text-align:center;padding:20px 10px 13px;clip-path:polygon(6% 0,100% 0,100% 95%,94% 100%,0 100%,0 5%)}
+.card .ic{font-size:72px;line-height:1.15;filter:drop-shadow(0 0 16px #38bdf8)}
+.card h3{font-size:27px;font-style:italic;margin-top:8px}
 .card p{color:#7dd3fc}.card b.price{display:block;font-size:20px;margin:8px 0 13px}
 .add{width:100%;padding:11px;background:#123a9b;color:#fff;border:0;font-weight:bold;margin-bottom:7px}
 .order{width:100%;padding:11px;background:#2563eb;color:#fff;border:0;font-weight:bold}
@@ -53,8 +60,12 @@ h2.big span{color:#38bdf8;display:block}
 footer{text-align:center;color:#bfdbfe;line-height:1.9;padding:24px}
 </style></head><body>
 
+<div id="intro"><div class="logoBox">
+<div class="name">PANCHA</div><div class="dia">💎</div>
+<div class="sub">TOP UP STORE</div><small>FREE FIRE DIAMOND TOP UP</small></div></div>
+
 <section id="splash">
-<h1>WELCOME 2027</h1>
+<h1 id="welcome"></h1>
 <div class="logoBig"><div class="name">PANCHA</div><div class="dia">💎</div>
 <div class="sub">TOP UP STORE</div><small>FREE FIRE DIAMOND TOP UP</small></div>
 <div class="timeBox">Sri Lanka time<b id="clock">--:--:--</b><span id="date"></span></div>
@@ -100,15 +111,15 @@ WhatsApp: 0781748276 / 0774480492<br>
 
 <script>
 var data={
-"Diamonds":["💎","Pick an amount. Add several packs or order one straight away.",
-[["25","Diamonds",90],["100","Diamonds",330],["310","Diamonds",985],["520","Diamonds",1640],["1,060","Diamonds",3270],["2,180","Diamonds",6500],["5,600","Diamonds",16200],["11,500","Diamonds",32500]]],
 "Membership":["👑","Weekly, monthly and VIP memberships.",
 [["Weekly Lite","Membership",130],["Weekly","Membership",570],["Monthly","Membership",2850],["VIP","Membership",3450]]],
+"Diamonds":["💎","Pick an amount. Add several packs or order one straight away.",
+[["25","Diamonds",90],["100","Diamonds",330],["310","Diamonds",985],["520","Diamonds",1650],["1,060","Diamonds",3240],["2,180","Diamonds",6550],["5,600","Diamonds",16190],["11,500","Diamonds",33280]]],
 "Bonus Pack":["🎁","One-time packs, so each can be added once per order.",
 [["465","Bonus Pack",1170],["780","Bonus Pack",1960],["1,590","Bonus Pack",3950],["3,270","Bonus Pack",7970]]],
-"Level Up Pass":["⬆️","Choose the pass that matches your level.",
+"Level Up Pass":["🛡️","Choose the pass that matches your level.",
 [["Level 06","Level Up Pass",120],["Level 10","Level Up Pass",225],["Level 15","Level Up Pass",225],["Level 20","Level Up Pass",225]]]};
-var icons={"Diamonds":"💎","Membership":"👑","Bonus Pack":"🎁","Level Up Pass":"⏫"};
+var icons={"Membership":"👑","Diamonds":"💎","Bonus Pack":"🎁","Level Up Pass":"⏫"};
 var cart=[];
 document.getElementById('tabs').innerHTML=Object.keys(data).map(function(k,i){
 return '<button class="'+(i==0?'on':'')+'" onclick="tab(this,\''+k+'\')"><i>'+icons[k]+'</i>'+k+'</button>'}).join('');
@@ -119,7 +130,7 @@ return '<div class="card"><div class="ic">'+s[0]+'</div><h3>'+p[0]+'</h3><p>'+p[
 +'<b class="price">Rs.'+p[2].toLocaleString()+'</b>'
 +'<button class="add" onclick="addCart(\''+name+'\','+p[2]+')">+ Add</button>'
 +'<button class="order" onclick="orderOne(\''+name+'\','+p[2]+')">💬 Order</button></div>'}).join('')+'</div>'}
-render('Diamonds');
+render('Membership');
 function tab(el,k){document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});
 el.classList.add('on');render(k)}
 function enterStore(){document.getElementById('splash').style.display='none';
@@ -139,6 +150,10 @@ wa('Hi PANCHA TOPUP! 💎\nUID: '+uid()+'\nPack: '+n+'\nPrice: Rs.'+p.toLocaleSt
 function orderCart(){if(!uid()){alert('Issella UID eka danna');return}
 var total=cart.reduce(function(a,x){return a+x[1]},0);
 wa('Hi PANCHA TOPUP! 💎\nUID: '+uid()+'\n'+cart.map(function(x){return '- '+x[0]+' Rs.'+x[1].toLocaleString()}).join('\n')+'\nTotal: Rs.'+total.toLocaleString())}
+var txt='WELCOME 2027',ti=0;
+setTimeout(function(){var iv=setInterval(function(){
+document.getElementById('welcome').textContent=txt.slice(0,++ti);
+if(ti>=txt.length)clearInterval(iv)},130)},3100);
 function tick(){var now=new Date();
 document.getElementById('clock').textContent=now.toLocaleTimeString('en-US');
 document.getElementById('date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
