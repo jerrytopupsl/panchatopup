@@ -1,161 +1,61 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PANCHA TOPUP</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#020b33;color:#fff;overflow-x:hidden}button{cursor:pointer}
-.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px #7dd3fc,18px -14px 0 -2px #7dd3fc,-18px -14px 0 -2px #fff,22px 10px 0 -2px #38bdf8,-22px 10px 0 -2px #7dd3fc,0 -24px 0 -2px #fff,0 24px 0 -2px #38bdf8;animation:spark 1.8s ease-out infinite;pointer-events:none;z-index:3}
-@keyframes spark{0%{transform:scale(.2);opacity:0}35%{opacity:1}100%{transform:scale(1.7);opacity:0}}
-#intro{position:fixed;inset:0;background:url('IMG-20261231-WA8044.jpg') center/cover;z-index:50;display:flex;align-items:center;justify-content:center;animation:introOut .8s 3.2s forwards}
-@keyframes introOut{to{opacity:0;visibility:hidden;transform:scale(1.15)}}
-#intro img{width:min(88vw,460px);aspect-ratio:1;object-fit:cover;border-radius:50%;animation:zoom 1.1s,pulse 1.4s 1.1s infinite alternate}
-@keyframes zoom{from{transform:scale(.3) rotate(-25deg);opacity:0}}
-@keyframes pulse{from{box-shadow:0 0 25px #0284c7}to{box-shadow:0 0 85px #38bdf8;transform:scale(1.05)}}
-#splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:38px 16px 30px;position:relative;overflow:hidden;background:linear-gradient(#02061766,#02061799),url('IMG-20261231-WA8044.jpg') center/cover}
-#welcome{font-family:Orbitron,Arial;font-size:36px;font-weight:900;letter-spacing:1px;min-height:46px;color:#e0f2fe}
-#welcome span{display:inline-block;animation:letterIn .5s both;text-shadow:0 0 12px #fff,0 0 28px #38bdf8,0 0 55px #2563eb}
-@keyframes letterIn{from{transform:translateY(-55px) scale(.4);opacity:0}}
-.logoWrap{position:relative;margin:54px 0 50px}
-.logoWrap:before,.logoWrap:after{content:"";position:absolute;border-radius:50%;border:2px solid #38bdf866}
-.logoWrap:before{inset:-22px;border-top-color:#7dd3fc;border-bottom-color:#2563eb;animation:spin 7s linear infinite}
-.logoWrap:after{inset:-38px;border-left-color:#38bdf8;border-right-color:#1d4ed8;animation:spinR 11s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes spinR{to{transform:rotate(-360deg)}}
-.logoBig{position:relative;width:min(66vw,255px);aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;box-shadow:0 0 0 3px #0ea5e9,0 0 55px #0284c7}
-.timeBox{width:min(84vw,318px);background:linear-gradient(#1d6fe0cc,#0b3fa8cc);border:1px solid #38bdf8;border-radius:14px;padding:12px 10px;box-shadow:0 0 28px #2563eb88}
-.timeBox small{font-size:14px}
-.timeBox b{font-family:Orbitron,Arial;font-size:29px;display:block;margin:3px 0}
-.timeBox span{font-size:14px}
-.countTxt{margin:18px 0 8px;font-size:15px;text-shadow:0 2px 8px #000}
-.count{display:flex;gap:9px}
-.count div{width:64px}
-.count b{font-family:Orbitron,Arial;font-size:29px;display:block;background:linear-gradient(#1d6fe0,#0b3fa8);border-radius:9px;padding:9px 0;box-shadow:0 0 18px #2563eb99}
-.count small{font-size:12px;display:block;margin-top:5px}
-.enter{position:relative;z-index:5;overflow:hidden;width:min(76vw,282px);margin-top:18px;background:linear-gradient(#2f7bff,#0b4fe0);color:#fff;border:0;padding:15px 0;font-size:18px;font-weight:bold;border-radius:7px;box-shadow:0 0 28px #2563eb}
-.enter:after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,#ffffffbb,transparent);animation:shine 2s infinite}
-@keyframes shine{to{left:135%}}
-#store{display:none;min-height:100vh;background:linear-gradient(#020617dd,#031554ee),url('IMG-20261231-WA8044.jpg') center/cover fixed;padding-bottom:95px}
-.top{text-align:center;padding:9px}
-header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px}
-.brand{display:flex;gap:9px;align-items:center}.brand img{width:56px;height:56px;object-fit:cover;border-radius:50%}
-.brand b{font-size:20px;font-style:italic}.brand span{display:block;color:#7dd3fc;font-size:14px}
-.dl,.blue{background:#2563eb;color:#fff;border:0;border-radius:7px;padding:12px 16px;font-weight:bold}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:10px 12px;position:sticky;top:0;background:#020b33ee;z-index:5}
-.tabs button{background:#0a2472;color:#fff;border:1px solid #1e40af;padding:10px 2px;font-weight:bold;font-size:13px}
-.tabs button.on{background:#0284c7}.tabs i{display:block;font-style:normal;font-size:20px}
-.wrap{max-width:760px;margin:auto;padding:14px}
-h2.big{font-size:39px;font-style:italic}h2.big span{color:#38bdf8;display:block}
-.sub2{color:#dbeafe;margin:13px 0;line-height:1.55}
-.check,.payBox{background:#041e63cc;border:1px solid #2563eb;padding:18px;margin:20px 0}
-.row{display:flex;gap:9px}input{flex:1;min-width:0;padding:14px;background:#020617;color:#fff;border:1px solid #2563eb;border-radius:6px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:16px}
-.card{background:linear-gradient(#082a86,#041e63);border:1px solid #2563eb;text-align:center;padding:20px 10px 13px;animation:cardIn .55s both}
-@keyframes cardIn{from{transform:translateY(45px);opacity:0}}
-.card .ic{font-size:72px}
-.card h3{font-size:27px;font-style:italic}.card p{color:#7dd3fc}
-.price{display:block;font-size:20px;margin:8px 0 13px}
-.add,.order{width:100%;padding:11px;color:#fff;border:0;font-weight:bold;margin-bottom:7px}
-.add{background:#123a9b}.order{background:#2563eb}
-.secT{font-size:34px;font-style:italic;margin-top:24px}
-#cartBar{position:fixed;left:12px;right:12px;bottom:12px;background:#075985;border:1px solid #38bdf8;border-radius:13px;padding:12px;display:none;justify-content:space-between;z-index:9}
-footer{text-align:center;color:#bfdbfe;line-height:1.9;padding:24px}
+<!DOCTYPE html><html lang="si"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pancha Top Up</title><style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#0b0218;color:#fff}
+#intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(rgba(20,0,45,.82),rgba(5,0,20,.92)),url('IMG-20261231-WA8044.jpg') center/cover}
+#intro img{width:300px;max-width:88%;mix-blend-mode:screen;filter:drop-shadow(0 0 25px #a855f7)}
+h1{font-size:42px;margin:10px}.pink{color:#e879f9}.btn{background:linear-gradient(90deg,#7c3aed,#d946ef);color:#fff;border:0;padding:15px 35px;border-radius:30px;font-size:18px;font-weight:bold;box-shadow:0 0 25px #a855f7}
+#cdbox{margin:18px auto;padding:14px 22px;border:1px solid #a855f7;border-radius:18px;background:rgba(27,7,51,.75);box-shadow:0 0 22px #7c3aed}
+#cd{font-size:30px;font-weight:bold;margin-top:6px}
+#store{display:none;max-width:700px;margin:auto;padding:15px}header{text-align:center}header img{width:200px;mix-blend-mode:screen}
+.box{background:#1b0733;border:1px solid #7c3aed;border-radius:18px;padding:16px;margin:15px 0;box-shadow:0 0 18px #4c1d95}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #a855f7;background:#0b0218;color:#fff;font-size:17px;margin:8px 0}
+#result{color:#4ade80;font-weight:bold;min-height:22px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tab{padding:13px;border-radius:14px;border:1px solid #7c3aed;background:#1b0733;color:#fff;font-weight:bold}.tab.on{background:linear-gradient(90deg,#7c3aed,#d946ef)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.card{background:linear-gradient(160deg,#2e1065,#120426);border:1px solid #a855f7;border-radius:18px;padding:16px;text-align:center}
+.card b{font-size:17px}.price{color:#f0abfc;font-size:21px;font-weight:bold;margin:10px}.card button{width:100%}
+small{color:#c4b5fd}#fx{position:fixed;inset:0;pointer-events:none;z-index:99}
 </style></head><body>
-<div id="intro"><img src="IMG-20261231-WA0903.jpg"></div>
-<section id="splash">
-<div class="spark" style="top:90px;left:14%"></div>
-<div class="spark" style="top:70px;right:12%;animation-delay:.7s"></div>
-<div class="spark" style="top:210px;right:7%;animation-delay:1.2s"></div>
-<div class="spark" style="top:250px;left:6%;animation-delay:1.5s"></div>
-<h1 id="welcome">WELCOME 2027</h1>
-<div class="logoWrap"><img class="logoBig" src="IMG-20261231-WA0903.jpg"></div>
-<div class="timeBox"><small>Sri Lanka time</small><b id="clock">--:--:--</b><span id="dateTxt"></span></div>
-<p class="countTxt">Countdown to January 1, 2027</p>
-<div class="count"><div><b id="cd">00</b><small>Days</small></div><div><b id="ch">00</b><small>Hours</small></div><div><b id="cm">00</b><small>Minutes</small></div><div><b id="cs">00</b><small>Seconds</small></div></div>
-<button class="enter" onclick="document.getElementById('splash').style.display='none';document.getElementById('store').style.display='block';window.scrollTo(0,0)">Enter Store &nbsp;&gt;&gt;</button>
-</section>
-<main id="store">
-<div class="top">● <b>Open Now</b> 8:00 AM to 11:00 PM</div>
-<header><div class="brand"><img src="IMG-20261231-WA0903.jpg"><div><b>PANCHA</b><span>Top Up Store</span></div></div>
-<button class="dl" onclick="alert('Browser menu > Add to Home screen')">📱 Download App</button></header>
-<div class="tabs" id="tabs"></div>
-<div class="wrap">
-<h2 class="big">Free Fire <span>Diamond Top Up</span></h2>
-<p class="sub2">For SG and MY accounts. Choose your packs and send the order on WhatsApp.</p>
-<p><b>UID Only | No Password Needed | Top-up in 5 Minutes</b></p>
-<div class="check"><h3>Check Your ID</h3><p>Free Fire UID</p>
-<div class="row"><input id="uidInput" type="number" placeholder="Example: 1234567890">
-<button class="blue" id="checkBtn" onclick="checkId()">🔍 Check ID</button></div>
-<p class="sub2" id="checkMsg">Your UID is under your name on your Free Fire profile.</p></div>
-<div id="sections"></div>
-<div class="payBox"><h3>Payment details</h3>
-<p class="sub2">Bank Transfer / eZCash details WhatsApp එකෙන් ගන්න.</p>
-<button class="blue" onclick="wa('Hi PANCHA TOPUP, payment details ewanna')">💬 WhatsApp - 0781748276</button></div>
-</div>
-<footer>💎 <b>PANCHA Top Up Store</b><br>WhatsApp: 0781748276 / 0774480492</footer>
-</main>
-<div id="cartBar"><span id="cartTxt"></span><button class="blue" onclick="orderCart()">🟢 Order</button></div>
+<canvas id="fx"></canvas>
+<section id="intro"><img src="IMG-20261231-WA2519.jpg"><h1>WELCOME TO<br><span class="pink">2027</span></h1><p>Sri Lanka's Trusted Free Fire Top Up Store 🇱🇰</p>
+<div id="cdbox"><div style="color:#f0abfc;font-weight:bold">🎆 2027 ට තව</div><div id="cd">--:--:--</div></div>
+<button class="btn" onclick="enter()">ENTER STORE ➜</button></section>
+<main id="store"><header><img src="IMG-20261231-WA2519.jpg"><h2>💎 FREE FIRE TOP UP 💎</h2><small>Fast Delivery • Trusted Service • Best Price</small></header>
+<div class="box"><b>🎮 Enter Your Player UID</b><input id="uid" inputmode="numeric" placeholder="Player UID එක දාන්න"><button class="btn" style="width:100%" onclick="checkUID()">CHECK UID</button><p id="result"></p></div>
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
+<p style="text-align:center"><small>Order කරන්න කලින් UID එක හරිද බලන්න.<br>WhatsApp: 076 939 9923</small></p></main>
 <script>
-var data={
-"Membership":["👑","Weekly, monthly and VIP memberships.",[["Weekly Lite","Membership",130],["Weekly","Membership",570],["Monthly","Membership",2850],["VIP","Membership",3450]]],
-"Diamonds":["💎","Pick an amount.",[["25","Diamonds",90],["100","Diamonds",330],["310","Diamonds",985],["520","Diamonds",1650],["1060","Diamonds",3240],["2180","Diamonds",6550],["5600","Diamonds",16190],["11500","Diamonds",33280]]],
-"Bonus Pack":["🎁","One-time packs.",[["465","Bonus Pack",1170],["780","Bonus Pack",1960],["1590","Bonus Pack",3950],["3270","Bonus Pack",7970]]],
-"Level Up Pass":["🛡️","Choose your level.",[["Level 06","Level Up Pass",120],["Level 10","Level Up Pass",225],["Level 15","Level Up Pass",225],["Level 20","Level Up Pass",225]]]};
-var icons={"Membership":"👑","Diamonds":"💎","Bonus Pack":"🎁","Level Up Pass":"⏫"};
-var cart=[];
-var tabsEl=document.getElementById('tabs');
-var html='';
-for(var k in data){html+='<button onclick="tab(this,\''+k+'\')"><i>'+icons[k]+'</i>'+k+'</button>'}
-tabsEl.innerHTML=html;
-tabsEl.children[0].className='on';
-function render(k){
-var s=data[k],out='<h2 class="secT">'+k+'</h2><p class="sub2">'+s[1]+'</p><div class="grid">';
-for(var i=0;i<s[2].length;i++){var p=s[2][i];
-out+='<div class="card"><div class="ic">'+s[0]+'</div><h3>'+p[0]+'</h3><p>'+p[1]+'</p><b class="price">Rs.'+p[2]+'</b><button class="add" onclick="addCart(\''+p[0]+' '+p[1]+'\','+p[2]+')">+ Add</button><button class="order" onclick="orderOne(\''+p[0]+' '+p[1]+'\','+p[2]+')">💬 Order</button></div>'}
-document.getElementById('sections').innerHTML=out+'</div>'}
-render('Membership');
-function tab(el,k){var bs=tabsEl.children;for(var i=0;i<bs.length;i++)bs[i].className='';el.className='on';render(k)}
-function getUid(){return document.getElementById('uidInput').value.trim()}
-function checkId(){if(getUid().length<6){alert('UID eka hariyata danna');return}
-var b=document.getElementById('checkBtn');b.textContent='Checking...';
-setTimeout(function(){b.textContent='✅ Checked';
-document.getElementById('checkMsg').innerHTML='UID saved: <b>'+getUid()+'</b>'},900)}
-function addCart(n,p){cart.push([n,p]);var t=0;for(var i=0;i<cart.length;i++)t+=cart[i][1];
-document.getElementById('cartBar').style.display='flex';
-document.getElementById('cartTxt').innerHTML='🛒 '+cart.length+' pack(s) Rs.'+t}
-function wa(m){location.href='https://wa.me/94781748276?text='+encodeURIComponent(m)}
-function orderOne(n,p){if(!getUid()){alert('Issella UID eka danna');return}
-wa('Hi PANCHA TOPUP!\nUID: '+getUid()+'\nPack: '+n+'\nPrice: Rs.'+p)}
-function orderCart(){if(!getUid()){alert('Issella UID eka danna');return}
-var t=0,lines='';for(var i=0;i<cart.length;i++){t+=cart[i][1];lines+='- '+cart[i][0]+' Rs.'+cart[i][1]+'\n'}
-wa('Hi PANCHA TOPUP!\nUID: '+getUid()+'\n'+lines+'Total: Rs.'+t)}
-var w=document.getElementById('welcome'),txt='WELCOME 2027',wh='';
-for(var i=0;i<txt.length;i++){wh+='<span style="animation-delay:'+(3.3+i*0.13)+'s">'+(txt[i]==' '?'&nbsp;':txt[i])+'</span>'}
-w.innerHTML=wh;
-function pad(v){return (v<10?'0':'')+v}
-function tick(){var n=new Date();
-document.getElementById('clock').textContent=n.toLocaleTimeString('en-US');
-var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-document.getElementById('dateTxt').textContent=days[n.getDay()]+', '+n.getDate()+' '+months[n.getMonth()]+' '+n.getFullYear();
-var t=new Date(2027,0,1)-n;if(t<0)t=0;
-document.getElementById('cd').textContent=pad(Math.floor(t/86400000));
-document.getElementById('ch').textContent=pad(Math.floor(t/3600000)%24);
-document.getElementById('cm').textContent=pad(Math.floor(t/60000)%60);
-document.getElementById('cs').textContent=pad(Math.floor(t/1000)%60)}
-tick();setInterval(tick,1000);
-</script><style>#clock,.cd,.cd *{animation:none!important;transition:none!important}</style>
-  <script>setInterval(function(){var m={"Weekly Lite":"https://daakittystore.com/storage/products/01KQSZB54QWJP4A2EBNMTRPTZJ.png","Weekly":"https://rothatopup.com/package-icons-optimized/free-fire/weekly-v3-transparent.png","Monthly":"https://rothatopup.com/package-icons-optimized/free-fire/monthly-v3-transparent.png","VIP":"https://a1bdtopup.com/_next/image?url=https%3A%2F%2Fadmin.a1bdtopup.com%2Fuploads%2F10072026155030433.png&w=1280&q=75"};document.querySelectorAll(".card").forEach(function(c){var h=c.querySelector("h3"),i=c.querySelector(".ic");if(h&&i&&m[h.textContent.trim()]&&!i.querySelector("img"))i.innerHTML='<img src="'+m[h.textContent.trim()]+'" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:12px">'})},500)</script>
-  <script>setInterval(function(){var m={"Membership":"https://rothatopup.com/package-icons-optimized/free-fire/weekly-v3-transparent.png","Diamonds":"https://cdn.gosteisalvei.com/logo-de-diamante-free-fire-png-preview.png","Bonus Pack":"https://www.mamajiika.com/_next/image?url=https%3A%2F%2Fstorage.minttopup.com%2Fbigwebsite%2FImgResizer_Game%20Icon_20261022_133334_0000-1793685070759.webp&w=640&q=75","Level Up Pass":"https://lasttopup.com/uploads/d23bcb6b517e4f7b9fef567acfca8986.webp"};document.querySelectorAll("button,div,a,span").forEach(function(e){if(e.children.length||e.querySelector("img"))return;var t=e.textContent.trim();for(var k in m){if(t.endsWith(k)&&t.length<k.length+6)e.innerHTML='<img src="'+m[k]+'" style="width:24px;height:24px;object-fit:cover;border-radius:6px;vertical-align:middle"> '+k}})},500)</script>
+const WA="94769399923";let player="";
+const data={
+"👑 Membership":[["Weekly Lite",130],["Weekly",520],["Monthly",2580],["Weekly x2",1040],["Weekly x3",1560],["VIP Special",9200]],
+"💎 Diamonds":[["25 Diamonds",90],["50 Diamonds",180],["115 Diamonds",360],["240 Diamonds",720],["355 Diamonds",1080],["480 Diamonds",1440],["610 Diamonds",1800],["1240 Diamonds",3600],["2530 Diamonds",7200],["5060 Diamonds",14400],["10120 Diamonds",28800]],
+"🎁 Bonus Pack":[["Bonus Pack 1",360],["Bonus Pack 2",720],["Bonus Pack 3",1080],["Bonus Pack 4",1800],["Bonus Pack 5",3600],["Bonus Pack 6",7200]],
+"⭐ Level Up Pass":[["Level 6 Pass",180],["Level 10 Pass",360],["Level 15 Pass",540],["Level 20 Pass",720],["Level 25 Pass",900],["Level 30 Pass",1080]]};
+function enter(){intro.style.display="none";store.style.display="block";scrollTo(0,0)}
+async function checkUID(){let u=uid.value.trim();if(u.length<6){result.style.color="#f87171";result.textContent="❌ හරි UID එකක් දාන්න";return}
+result.style.color="#facc15";result.textContent="⏳ Checking...";
+try{let r=await fetch("https://api.freefireinfo.site/player-info?uid="+u);let j=await r.json();let d=j.data||j;
+player=d.nickname||d.name||"";let region=d.region||d.server||"";
+if(player){result.style.color="#4ade80";result.innerHTML="✅ "+player+(region?"<br>🌍 Region: "+region:"")}
+else throw 0}catch(e){player="";result.style.color="#facc15";result.textContent="⚠️ Name එක ගන්න බැරි වුණා, UID එක හරි නම් order කරන්න පුළුවන්"}}
+function show(cat,el){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));el.classList.add("on");
+grid.innerHTML=data[cat].map(x=>`<div class="card"><b>${x[0]}</b><div class="price">රු. ${x[1].toLocaleString()}</div><button class="btn" onclick="order('${x[0]}',${x[1]})">ORDER NOW</button></div>`).join("")}
+Object.keys(data).forEach((c,i)=>{let b=document.createElement("button");b.className="tab";b.textContent=c;b.onclick=()=>show(c,b);tabs.appendChild(b);if(i==0)show(c,b)});
+function order(item,price){let u=uid.value.trim();if(u.length<6){alert("කලින් UID එක දාන්න");uid.focus();return}
+let msg=`🔥 PANCHA TOP UP ORDER 🔥\n\n🎮 UID: ${u}\n👤 Name: ${player||"-"}\n📦 Package: ${item}\n💰 Price: රු. ${price}\n\nමට මේක top up කරගන්න ඕනේ.`;
+open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg))}
+
+setInterval(function(){var t=new Date("2027-01-01T00:00:00")-new Date();
+if(t<=0){cd.textContent="🎉 HAPPY NEW YEAR 2027 🎉";return}
+var d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;
+cd.textContent=(d?d+" දවස් ":"")+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")},1000);
+
+var c=document.getElementById("fx"),x=c.getContext("2d"),W,H,P=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
+for(var i=0;i<90;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*3+1,s:Math.random()*1.5+.5,o:Math.random()*.7+.3,f:Math.random()<.5});
+(function loop(){x.clearRect(0,0,W,H);P.forEach(function(p){
+x.beginPath();x.arc(p.x,p.y,p.r,0,7);
+x.fillStyle=p.f?"rgba(255,140,0,"+p.o+")":"rgba(255,255,255,"+p.o+")";
+x.shadowColor=p.f?"#ff6a00":"#c084fc";x.shadowBlur=12;x.fill();
+p.y+=p.f?-p.s:p.s;p.x+=Math.sin(p.y/40)*.6;
+if(p.y>H+5){p.y=-5;p.x=Math.random()*W}if(p.y<-5){p.y=H+5;p.x=Math.random()*W}});
+requestAnimationFrame(loop)})();
 </script></body></html>
-<script>setInterval(function(){document.querySelectorAll(".card").forEach(function(c){var h=c.querySelector("h3"),i=c.querySelector(".ic img");if(h&&i&&h.textContent.trim()=="Weekly Lite"&&!i.src.includes("ggmobile"))i.src="https://www.ggmobilegamers.com/wp-content/uploads/2025/11/file_0000000039c8722f89e0341f056-430x430.png"});var m={"Membership":"https://rothatopup.com/package-icons-optimized/free-fire/weekly-v3-transparent.png","Diamonds":"https://cdn.gosteisalvei.com/logo-de-diamante-free-fire-png-preview.png","Bonus Pack":"https://www.mamajiika.com/_next/image?url=https%3A%2F%2Fstorage.minttopup.com%2Fbigwebsite%2FImgResizer_Game%20Icon_20261022_133334_0000-1793685070759.webp&w=640&q=75","Level Up Pass":"https://lasttopup.com/uploads/d23bcb6b517e4f7b9fef567acfca8986.webp"};document.querySelectorAll("button").forEach(function(b){var t=b.textContent.trim();for(var k in m){if(t.includes(k)&&t.length<k.length+6&&!b.querySelector("img"))b.innerHTML='<img src="'+m[k]+'" style="width:34px;height:34px;object-fit:cover;border-radius:8px;display:block;margin:0 auto 2px">'+k}})},500)</script>
-<script>(function(){var inp=[].slice.call(document.querySelectorAll("input")).find(function(x){return (x.placeholder||"").toLowerCase().includes("uid")});if(!inp)return;var box=document.createElement("div");box.style="margin-top:8px;font-weight:700;color:#7CFC9A;min-height:22px";inp.parentNode.appendChild(box);var t;inp.addEventListener("input",function(){clearTimeout(t);var uid=inp.value.trim();if(uid.length<5){box.textContent="";return}box.textContent="Checking...";t=setTimeout(function(){fetch("https://auraffxserverinfocheckerapi.onrender.com/api/player?uid="+encodeURIComponent(uid)).then(function(r){return r.json()}).then(function(d){var p=d.player||d.data||d;var name=p.name||p.nickname||(p.basicInfo&&p.basicInfo.nickname);var reg=p.region_name||p.region||(p.basicInfo&&p.basicInfo.region);box.textContent=name?("✅ "+name+(reg?"  •  "+reg:"")):"❌ ID එක හම්බුණේ නෑ"}).catch(function(){box.textContent="❌ Check කරන්න බැරි වුණා, ආයෙත් try කරපන්"})},800)})})()</script>
-<script>(function(){fetch("https://auraffxserverinfocheckerapi.onrender.com/health").catch(function(){});var inp=document.querySelector("input");if(!inp)return;var box=document.createElement("div");box.style="margin-top:8px;font-weight:700;color:#7CFC9A;min-height:22px";inp.closest("div").parentNode.appendChild(box);function find(o,k){if(!o||typeof o!="object")return null;for(var x in o){if(k.includes(x.toLowerCase())&&typeof o[x]=="string"&&o[x])return o[x];var v=find(o[x],k);if(v)return v}return null}var t;function check(){var uid=inp.value.trim();if(uid.length<5){box.textContent="";return}box.textContent="Checking... ටිකක් ඉඳපන්";fetch("https://auraffxserverinfocheckerapi.onrender.com/api/player?uid="+encodeURIComponent(uid)).then(function(r){return r.json()}).then(function(d){var name=find(d,["nickname","name"]);var reg=find(d,["region_name","region"]);box.textContent=name?("✅ "+name+(reg?"  •  "+reg:"")):"❌ ID එක හම්බුණේ නෑ"}).catch(function(){box.textContent="❌ ආයෙත් try කරපන්"})}inp.addEventListener("input",function(){clearTimeout(t);t=setTimeout(check,800)});if(inp.value.trim().length>=5)check()})()</script>
-<script>(function(){var s=document.createElement("style");s.textContent="body::before,body::after{opacity:.25!important}.hero img,.banner img,header img{opacity:1!important;filter:brightness(1.25) saturate(1.2)!important}";document.head.appendChild(s);document.querySelectorAll("*").forEach(function(e){var bg=getComputedStyle(e).backgroundImage;if(bg&&bg!="none"&&e.offsetHeight>180){e.style.filter="brightness(1.25) saturate(1.2)";[].slice.call(e.children).forEach(function(c){if(c.offsetHeight>150&&!c.textContent.trim())c.style.opacity=".25"})}})})()</script>
-<script>(function(){var intro=document.getElementById("intro");if(!intro)return;var bg=getComputedStyle(intro).backgroundImage;document.body.style.backgroundImage=bg;document.body.style.backgroundSize="cover";document.body.style.backgroundPosition="center";document.body.style.backgroundAttachment="fixed";var s=document.createElement("style");s.textContent="main,section,header{background:rgba(2,12,45,.55)!important}";document.head.appendChild(s)})()</script>
-<script>(function(){var intro=document.getElementById("intro");if(!intro)return;var bg=getComputedStyle(intro).backgroundImage;var m=bg.match(/url\(["']?([^"')]+)["']?\)/);if(!m)return;intro.style.backgroundImage="linear-gradient(rgba(0,10,40,.10),rgba(0,10,40,.25)),url('"+m[1]+"')";intro.style.backgroundSize="cover";intro.style.backgroundPosition="center"})()</script>
-<script>setInterval(function(){document.querySelectorAll("div,p,span").forEach(function(e){if(e.id!="ffname"&&e.children.length==0&&(e.textContent.includes("🛡")||e.textContent.includes("LEGEND")))e.style.display="none"})},300)</script>
-<script>(function(){var intro=document.getElementById("intro");if(intro){var bg=getComputedStyle(intro).backgroundImage;var m=bg.match(/url\(["']?([^"')]+)["']?\)/);if(m){intro.style.backgroundImage="linear-gradient(rgba(0,8,35,.72),rgba(0,8,35,.82)),url('"+m[1]+"')";intro.style.backgroundSize="cover";intro.style.backgroundPosition="center"}intro.querySelectorAll("img").forEach(function(i){i.style.opacity="1";i.style.filter="saturate(2) brightness(1.3) drop-shadow(0 0 18px rgba(80,180,255,.9))"})}setInterval(function(){document.querySelectorAll("*").forEach(function(e){if(e.children.length==0&&e.textContent.trim().startsWith("LEGEND"))e.textContent="SG"})},300);var inp=[].slice.call(document.querySelectorAll("input")).find(function(x){return x.parentNode.parentNode.textContent.includes("Free Fire UID")})||document.querySelector("input");var box=document.createElement("div");box.style="margin-top:10px;font-size:18px;font-weight:800;color:#7CFC9A";var saved=[].slice.call(document.querySelectorAll("*")).find(function(e){return e.children.length==0&&e.textContent.startsWith("UID saved")});if(saved)saved.after(box);else inp.parentNode.parentNode.appendChild(box);function check(){var uid=inp.value.trim();if(uid.length<5)return;box.textContent="Checking...";fetch("https://auraffxserverinfocheckerapi.onrender.com/api/player?uid="+encodeURIComponent(uid)).then(function(r){return r.json()}).then(function(d){var p=d.player||{};box.textContent="✅ "+(p.nickname||p.name||"නම හම්බුණේ නෑ")+"  •  "+(p.region_name||p.region||"")}).catch(function(){box.textContent="❌ ආයෙත් try කරපන්"})}inp.addEventListener("input",function(){setTimeout(check,800)});check()})()</script>
-<script>setInterval(function(){document.querySelectorAll("*").forEach(function(e){if(e.children.length==0&&e.textContent.trim().startsWith("LEGEND")&&e.parentElement)e.parentElement.style.display="none"});document.querySelectorAll("div").forEach(function(e){if(e.children.length==0&&e.textContent.trim().startsWith("✅")&&e.textContent.includes("•")){var p=e.textContent.split("•");e.innerHTML=p[0].trim()+'<div style="font-size:14px;color:#9fd8ff;margin-top:2px">🌍 '+p[1].trim()+"</div>"}})},300)</script>
-<script>(function(){var intro=document.getElementById("intro");if(!intro)return;var bg=getComputedStyle(intro).backgroundImage;var m=bg.match(/url\(["']?([^"')]+)["']?\)/);if(m){intro.style.backgroundImage="linear-gradient(rgba(0,8,35,.78),rgba(0,8,35,.88)),url('"+m[1]+"')";intro.style.backgroundSize="cover";intro.style.backgroundPosition="center"}if(document.getElementById("mainlogo"))return;var img=document.createElement("img");img.id="mainlogo";img.src="IMG-20261231-WA0903.jpg";img.style="width:270px;max-width:82%;display:block;margin:0 auto 10px;mix-blend-mode:screen;filter:saturate(1.4) brightness(1.15) drop-shadow(0 0 22px rgba(0,150,255,.8));position:relative;z-index:2";var h=intro.querySelector("h1,h2");if(h)h.before(img);else intro.prepend(img)})()</script>
