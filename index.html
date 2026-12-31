@@ -1,5 +1,4 @@
-<!DOCTYPE html><html lang="si"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pancha Top Up</title><style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#0b0218;color:#fff}
+box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#0b0218;color:#fff}
 #intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(rgba(20,0,45,.82),rgba(5,0,20,.92)),url('IMG-20261231-WA8044.jpg') center/cover}
 #intro img{width:300px;max-width:88%;mix-blend-mode:screen;filter:drop-shadow(0 0 25px #a855f7)}
 h1{font-size:42px;margin:10px}.pink{color:#e879f9}.btn{background:linear-gradient(90deg,#7c3aed,#d946ef);color:#fff;border:0;padding:15px 35px;border-radius:30px;font-size:18px;font-weight:bold;box-shadow:0 0 25px #a855f7}
@@ -58,4 +57,46 @@ x.shadowColor=p.f?"#ff6a00":"#c084fc";x.shadowBlur=12;x.fill();
 p.y+=p.f?-p.s:p.s;p.x+=Math.sin(p.y/40)*.6;
 if(p.y>H+5){p.y=-5;p.x=Math.random()*W}if(p.y<-5){p.y=H+5;p.x=Math.random()*W}});
 requestAnimationFrame(loop)})();
-</script></body></html>
+</s<script>
+const WA="94769399923";let player="";
+const data={
+"👑 Membership":[["Weekly Lite",130],["Weekly",520],["Monthly",2580],["Weekly x2",1040],["Weekly x3",1560],["VIP Special",9200]],
+"💎 Diamonds":[["25 Diamonds",90],["50 Diamonds",180],["115 Diamonds",360],["240 Diamonds",720],["355 Diamonds",1080],["480 Diamonds",1440],["610 Diamonds",1800],["1240 Diamonds",3600],["2530 Diamonds",7200],["5060 Diamonds",14400],["10120 Diamonds",28800]],
+"🎁 Bonus Pack":[["Bonus Pack 1",360],["Bonus Pack 2",720],["Bonus Pack 3",1080],["Bonus Pack 4",1800],["Bonus Pack 5",3600],["Bonus Pack 6",7200]],
+"⭐ Level Up Pass":[["Level 6 Pass",180],["Level 10 Pass",360],["Level 15 Pass",540],["Level 20 Pass",720],["Level 25 Pass",900],["Level 30 Pass",1080]]};
+function enter(){intro.style.display="none";store.style.display="block";scrollTo(0,0)}
+async function checkUID(){let u=uid.value.trim();if(u.length<6){result.style.color="#f87171";result.textContent="❌ හරි UID එකක් දාන්න";return}
+result.style.color="#facc15";result.textContent="⏳ Checking...";
+try{let r=await fetch("https://api.freefireinfo.site/player-info?uid="+u);let j=await r.json();let d=j.data||j;
+player=d.nickname||d.name||"";let region=d.region||d.server||"";
+if(player){result.style.color="#4ade80";result.innerHTML="✅ "+player+(region?"<br>🌍 Region: "+region:"")}
+else throw 0}catch(e){player="";result.style.color="#facc15";result.textContent="⚠️ Name එක ගන්න බැරි වුණා, UID එක හරි නම් order කරන්න පුළුවන්"}}
+function show(cat,el){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));el.classList.add("on");
+grid.innerHTML=data[cat].map(x=>`<div class="card"><b>${x[0]}</b><div class="price">රු. ${x[1].toLocaleString()}</div><button class="btn" onclick="order('${x[0]}',${x[1]})">ORDER NOW</button></div>`).join("")}
+Object.keys(data).forEach((c,i)=>{let b=document.createElement("button");b.className="tab";b.textContent=c;b.onclick=()=>show(c,b);tabs.appendChild(b);if(i==0)show(c,b)});
+function order(item,price){let u=uid.value.trim();if(u.length<6){alert("කලින් UID එක දාන්න");uid.focus();return}
+let msg=`🔥 PANCHA TOP UP ORDER 🔥\n\n🎮 UID: ${u}\n👤 Name: ${player||"-"}\n📦 Package: ${item}\n💰 Price: රු. ${price}\n\nමට මේක top up කරගන්න ඕනේ.`;
+open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg))}
+
+function pad(n){return String(n).padStart(2,"0")}
+setInterval(function(){
+var now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Colombo"}));
+time.textContent=now.toLocaleTimeString("en-US");
+date.textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+var t=new Date(2027,0,1)-now;if(t<0)t=0;
+dd.textContent=pad(Math.floor(t/864e5));hh.textContent=pad(Math.floor(t/36e5)%24);
+mm.textContent=pad(Math.floor(t/6e4)%60);ss.textContent=pad(Math.floor(t/1e3)%60);
+},1000);
+
+var c=document.getElementById("fx"),x=c.getContext("2d"),W,H,P=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
+function burst(){var bx=Math.random()*W,by=Math.random()*H*.45+40;
+for(var i=0;i<45;i++){var a=Math.random()*6.28,s=Math.random()*3.5+.5;
+P.push({x:bx,y:by,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1})}}
+setInterval(burst,900);burst();
+(function loop(){x.clearRect(0,0,W,H);P=P.filter(p=>p.l>0);
+P.forEach(function(p){x.beginPath();x.arc(p.x,p.y,2,0,7);
+x.fillStyle="rgba(125,211,252,"+p.l+")";x.shadowColor="#38bdf8";x.shadowBlur=12;x.fill();
+p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.015});
+requestAnimationFrame(loop)})();
+</script></body></html>cript></body></html>
