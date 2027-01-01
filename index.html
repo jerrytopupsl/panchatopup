@@ -6,41 +6,104 @@
 <title>SCOOBY TOP UP STORE</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#020617;color:#fff;overflow-x:hidden}
-#welcome{min-height:100vh;text-align:center;padding:35px 18px;background:radial-gradient(circle at 50% 35%,#075985,#020617 65%)}
-h1{font-size:42px;font-style:italic;text-shadow:0 0 20px #38bdf8,0 0 45px #2563eb}
-.logo{width:300px;height:300px;max-width:85vw;margin:28px auto;border-radius:50%;background:radial-gradient(circle,#082f49,#020617);border:3px solid #38bdf8;box-shadow:0 0 35px #0284c7,inset 0 0 35px #0369a1;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.logo b{font-size:52px;font-style:italic;text-shadow:0 0 18px #38bdf8}
+body{background:#eef4fb;color:#111}
+#welcome{min-height:100vh;text-align:center;padding:30px 18px 40px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 25%,#0ea5e9,#1e3a8a 45%,#020617 75%)}
+#welcome:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,#38bdf833,transparent,#2563eb33,transparent);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#welcome>*{position:relative;z-index:2}
+.fall{position:absolute;top:-40px;animation:fall linear infinite;z-index:1;filter:drop-shadow(0 0 8px #38bdf8)}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#welcome h1{font-size:46px;font-style:italic;text-shadow:0 0 18px #38bdf8,0 0 45px #2563eb}
+#welcome h1 span{color:#7dd3fc}
+.tag{margin-top:10px;color:#e0f2fe;font-weight:bold;font-size:17px}
+.online{display:inline-flex;align-items:center;gap:9px;margin-top:16px;background:#052e16cc;border:1px solid #22c55e;color:#bbf7d0;padding:11px 18px;border-radius:30px;font-weight:bold;box-shadow:0 0 20px #16a34a88}
+.dot{width:13px;height:13px;border-radius:50%;background:#22c55e;box-shadow:0 0 14px #22c55e;animation:blink 1s infinite alternate}
+@keyframes blink{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.2)}}
+.logoWrap{position:relative;width:340px;max-width:94vw;margin:20px auto}
+.char{position:absolute;top:50%;font-size:64px;z-index:3;filter:drop-shadow(0 0 15px #38bdf8);animation:bounce 1.2s infinite alternate}
+.char.left{left:-8px;transform:translateY(-50%)}
+.char.right{right:-8px;transform:translateY(-50%);animation-delay:.5s}
+@keyframes bounce{from{margin-top:-6px}to{margin-top:8px}}
+.logo{width:290px;height:290px;max-width:82vw;margin:auto;border-radius:50%;border:3px solid #7dd3fc;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(circle,#0c4a6e,#020617);animation:pulse 1.5s infinite alternate}
+@keyframes pulse{from{transform:scale(1);box-shadow:0 0 30px #0284c7,inset 0 0 35px #0369a1}to{transform:scale(1.045);box-shadow:0 0 65px #38bdf8,inset 0 0 45px #0284c7}}
+.logo b{font-size:54px;font-style:italic;text-shadow:0 0 20px #38bdf8}
 .logo span{font-size:78px;filter:drop-shadow(0 0 18px #38bdf8)}
 .logo strong{font-size:30px;color:#38bdf8;font-style:italic}
-.logo small{letter-spacing:2px;margin-top:6px}
-.time{background:#075985cc;border:1px solid #38bdf8;border-radius:16px;padding:16px;max-width:420px;margin:auto;box-shadow:0 0 25px #0369a1}
-.time h2{font-size:36px;margin:5px}
-.count{display:flex;justify-content:center;gap:10px;margin:18px 0}
-.count div{background:#075985;border-radius:12px;padding:12px;width:72px;box-shadow:0 0 18px #0369a1}
-.count b{font-size:30px;display:block}
-.enter{background:linear-gradient(90deg,#0284c7,#2563eb);color:#fff;border:0;padding:17px 45px;border-radius:12px;font-size:20px;font-weight:bold;font-style:italic;box-shadow:0 0 28px #0284c7;cursor:pointer}
-#store{display:none;max-width:1000px;margin:auto;padding:20px}
-#store h2{text-align:center;color:#38bdf8;margin:30px 0 15px;text-shadow:0 0 15px #0284c7}
-input{width:100%;padding:16px;border-radius:12px;border:2px solid #38bdf8;background:#082f49;color:#fff;font-size:17px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.card{background:#082f49;border:1px solid #38bdf8;border-radius:16px;padding:18px;text-align:center;box-shadow:0 0 16px #075985}
-.card h3{color:#7dd3fc}
-.card p{font-size:20px;font-weight:bold;margin:12px}
-.card button{width:100%;padding:12px;border:0;border-radius:10px;background:#25D366;color:#fff;font-weight:bold;cursor:pointer}
-footer{text-align:center;padding:30px;color:#bae6fd;line-height:1.8}
+.logo small{letter-spacing:2px;margin-top:5px;color:#bae6fd}
+.offer{margin:16px auto;max-width:390px;background:#ffffff1f;border:1px solid #7dd3fc;border-radius:18px;padding:15px;line-height:1.9;font-weight:bold;backdrop-filter:blur(6px)}
+.pay{max-width:390px;margin:14px auto;background:#082f49cc;border:1px solid #38bdf8;border-radius:18px;padding:15px;box-shadow:0 0 25px #0369a1}
+.pay h3{color:#7dd3fc;margin-bottom:11px}
+.pay div{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pay span{background:#fff;color:#0369a1;padding:9px 13px;border-radius:20px;font-weight:bold;font-size:14px}
+.time{max-width:390px;margin:14px auto;background:#082f49cc;border:1px solid #38bdf8;border-radius:18px;padding:14px}
+.time h2{font-size:34px;margin:4px;text-shadow:0 0 15px #38bdf8}
+.enter,.wa{display:block;width:100%;max-width:390px;margin:13px auto;padding:18px;border-radius:15px;font-size:21px;font-weight:bold;font-style:italic;cursor:pointer;text-decoration:none}
+.enter{background:linear-gradient(90deg,#0284c7,#2563eb,#7c3aed);color:#fff;border:2px solid #7dd3fc;box-shadow:0 0 35px #0284c7;animation:glow 1.4s infinite alternate}
+@keyframes glow{from{transform:scale(1)}to{transform:scale(1.04)}}
+.wa{background:#25D366;color:#fff;box-shadow:0 0 28px #16a34a}
+#store{display:none;max-width:700px;margin:auto;padding:14px 14px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:12px;border-radius:16px}
+.top b{font-style:italic;color:#0284c7;font-size:20px}
+.pill{background:#2563eb;color:#fff;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:14px}
+.step{background:#dbeafe;padding:14px;border-radius:14px;font-weight:bold;margin:18px 0 12px}
+input{width:100%;padding:16px;border-radius:12px;border:2px solid #38bdf8;font-size:17px;text-align:center;background:#fff}
+.check{width:100%;padding:15px;margin-top:10px;border:0;border-radius:12px;background:#0284c7;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+#player{display:none;background:linear-gradient(135deg,#082f49,#0369a1);color:#fff;border-radius:16px;padding:16px;margin-top:12px;text-align:center;line-height:1.8}
+#player b{font-size:24px;color:#7dd3fc}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.tabs button{padding:13px 4px;border:0;border-radius:12px;background:#fff;font-weight:bold;cursor:pointer}
+.tabs button.active{background:#0284c7;color:#fff}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border-radius:20px;padding:14px;text-align:center;box-shadow:0 4px 18px #0001}
+.pic{height:105px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:58px;background:linear-gradient(135deg,#bae6fd,#e0f2fe)}
+.pic.purple{background:linear-gradient(135deg,#d946ef,#7e22ce)}
+.pic.gold{background:linear-gradient(135deg,#facc15,#f97316)}
+.pic.blue{background:linear-gradient(135deg,#38bdf8,#1d4ed8)}
+.card h3{margin:12px 0 5px;font-size:17px}
+.price{color:#0284c7;font-weight:bold;margin-bottom:12px}
+.qty{display:flex;justify-content:space-between;align-items:center}
+.qty button{width:38px;height:38px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:20px;cursor:pointer}
+.qty span{background:#f1f5f9;padding:8px 24px;border-radius:10px;font-weight:bold}
+#cartBtn{position:fixed;right:18px;bottom:22px;width:64px;height:64px;border-radius:50%;border:0;background:#0284c7;color:#fff;font-size:27px;cursor:pointer;box-shadow:0 8px 25px #0284c788}
+#count{position:absolute;top:-4px;right:-4px;background:red;color:#fff;font-size:13px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.order{background:#fff;border-radius:16px;padding:16px;line-height:1.9}
+.order button{width:100%;padding:16px;border:0;border-radius:12px;background:#25D366;color:#fff;font-size:18px;font-weight:bold;cursor:pointer;margin-top:10px}
+footer{text-align:center;padding:24px;color:#475569;line-height:1.8}
 </style>
 </head>
 <body>
 
 <section id="welcome">
-<h1>WELCOME 2027</h1>
+<h1>WELCOME <span>2027</span></h1>
+<p class="tag">💎 ලංකාවේ වේගවත්ම Free Fire TopUp එක 💎</p>
 
+<div class="online"><span class="dot"></span> Online Now - විනාඩි 5න් Topup එක</div>
+
+<div class="logoWrap">
+<div class="char left">🥷</div>
 <div class="logo">
-<b>SCOOBY</b>
-<span>💎</span>
+<b>SCOOBY</b><span>💎</span>
 <strong>TOP UP STORE</strong>
 <small>FREE FIRE DIAMOND TOP UP</small>
+</div>
+<div class="char right">🎮</div>
+</div>
+
+<div class="offer">
+⚡ UID එක විතරයි ඕනේ<br>
+🔥 විනාඩි 5න් Topup එක<br>
+✅ 100% Trusted Service<br>
+📞 0774480492 / 0741445216
+</div>
+
+<div class="pay">
+<h3>💳 Payment කරන්න පුළුවන් විදි</h3>
+<div>
+<span>🏦 Bank Transfer</span>
+<span>📱 eZ Cash</span>
+<span>💜 FriMi</span>
+</div>
 </div>
 
 <div class="time">
@@ -49,65 +112,134 @@ Sri Lanka time
 <div id="date"></div>
 </div>
 
-<p style="margin-top:18px">Countdown to January 1, 2028</p>
-<div class="count">
-<div><b id="d">00</b>Days</div>
-<div><b id="h">00</b>Hours</div>
-<div><b id="m">00</b>Minutes</div>
-<div><b id="s">00</b>Seconds</div>
-</div>
-
 <button class="enter" onclick="enterStore()">Enter Store »</button>
+<a class="wa" href="https://wa.me/94774480492?text=SCOOBY%20TOPUP" target="_blank">📱 WhatsApp එකෙන් අහන්න</a>
 </section>
 
 <main id="store">
-<h2>🔥 SCOOBY TOPUP 🔥</h2>
-<input id="uid" placeholder="Free Fire UID එක මෙතන type කරපන්">
-<div id="shop"></div>
-<footer>
-⚡ UID එක විතරයි ඕනේ | විනාඩි 5න් Topup එක<br>
-📞 0774480492 / 0741445216
-</footer>
+<div class="top"><b>💎 SCOOBY</b><span class="pill" id="wallet">0.00 LKR</span></div>
+
+<div class="step">💎 Step 1: Enter UID</div>
+<input id="uid" inputmode="numeric" placeholder="Free Fire UID එක මෙතන type කරපන්">
+<button class="check" onclick="checkID()">🔍 Check ID</button>
+<div id="player"></div>
+
+<div class="step">🛒 Step 2: Select Packages</div>
+<div class="tabs">
+<button class="active" onclick="showPage(0,this)">👑<br>Membership</button>
+<button onclick="showPage(1,this)">💎<br>Diamonds</button>
+<button onclick="showPage(2,this)">🎁<br>Bonus</button>
+<button onclick="showPage(3,this)">⬆️<br>Level Up</button>
+</div>
+<div id="pages"></div>
+
+<div class="step">✅ Step 3: Your Order</div>
+<div class="order" id="orderBox">
+<div id="summary">තවම package එකක් select කරලා නෑ බං</div>
+<b>Total: <span id="total">0.00</span> LKR</b>
+<button onclick="checkout()">WhatsApp එකෙන් Order කරපන්</button>
+</div>
+
+<footer>⚡ UID එක විතරයි ඕනේ | විනාඩි 5න් Topup එක<br>📞 0774480492 / 0741445216</footer>
 </main>
+
+<button id="cartBtn" onclick="document.getElementById('orderBox').scrollIntoView({behavior:'smooth'})">🛒<span id="count">0</span></button>
 
 <script>
 const whatsapp="94774480492";
+let playerName="",playerLevel="";
+const welcome=document.getElementById("welcome");
 
-function enterStore(){
- document.getElementById("welcome").style.display="none";
- document.getElementById("store").style.display="block";
- window.scrollTo(0,0);
+for(let i=0;i<28;i++){
+ const s=document.createElement("span");
+ s.className="fall";
+ s.textContent=["💎","✨","💙"][i%3];
+ s.style.left=Math.random()*100+"%";
+ s.style.animationDuration=(3+Math.random()*5)+"s";
+ s.style.animationDelay=(-Math.random()*6)+"s";
+ s.style.fontSize=(16+Math.random()*22)+"px";
+ welcome.appendChild(s);
 }
-
 function tick(){
  const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Colombo"}));
  document.getElementById("clock").textContent=now.toLocaleTimeString("en-US");
  document.getElementById("date").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
- let diff=new Date(now.getFullYear()+1,0,1)-now;
- const v=[Math.floor(diff/864e5),Math.floor(diff/36e5)%24,Math.floor(diff/6e4)%60,Math.floor(diff/1e3)%60];
- ["d","h","m","s"].forEach((id,i)=>document.getElementById(id).textContent=String(v[i]).padStart(2,"0"));
 }
 setInterval(tick,1000);tick();
 
-const data={
-"💎 DIAMONDS":[["25 💎","Rs. 90"],["100 💎","Rs. 330"],["310 💎","Rs. 985"],["520 💎","Rs. 1,650"],["1,060 💎","Rs. 3,240"],["2,180 💎","Rs. 6,550"],["5,600 💎","Rs. 16,190"],["11,500 💎","Rs. 33,280"]],
-"👑 MEMBERSHIP":[["Weekly Lite","Rs. 130"],["Weekly","Rs. 570"],["Monthly","Rs. 2,850"],["VIP","Rs. 3,450"],["Super VIP","Rs. 5,150"]],
-"🎁 BONUS PACK":[["Bonus 465 💎","Rs. 1,170"],["Bonus 780 💎","Rs. 1,960"],["Bonus 1,590 💎","Rs. 3,950"],["Bonus 3,270 💎","Rs. 7,970"],["Bonus 8,400 💎","Rs. 19,600"]],
-"⬆️ LEVEL UP PASS":[["Level 06 Pass","Rs. 120"],["Level 10 Pass","Rs. 225"],["Level 15 Pass","Rs. 225"],["Level 20 Pass","Rs. 225"],["Level 25 Pass","Rs. 225"],["Level 30 Pass","Rs. 330"]]
-};
-
-let html="";
-for(let cat in data){
- html+=`<h2>${cat}</h2><div class="grid">`+
- data[cat].map(p=>`<div class="card"><h3>${p[0]}</h3><p>${p[1]}</p><button onclick="order('${p[0]}','${p[1]}')">WhatsApp Order</button></div>`).join("")+
- `</div>`;
+function enterStore(){
+ welcome.style.display="none";
+ document.getElementById("store").style.display="block";
+ window.scrollTo(0,0);
 }
-document.getElementById("shop").innerHTML=html;
+function showPage(n,btn){
+ document.querySelectorAll(".page").forEach((p,i)=>p.classList.toggle("active",i===n));
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+}
+async function checkID(){
+ const uid=document.getElementById("uid").value.trim();
+ const box=document.getElementById("player");
+ if(!uid){alert("මුලින්ම UID එක දාපන් බං!");return;}
+ box.style.display="block";
+ box.innerHTML="⏳ ID එක check කරනවා... ටිකක් ඉඳපන්";
+ try{
+  const res=await fetch("https://auraffxserverinfocheckerapi.onrender.com/api/player?uid="+encodeURIComponent(uid));
+  const data=await res.json();
+  const p=data.player||data.data||data;
+  playerName=p.name||p.nickname||p.basicInfo?.nickname||"";
+  playerLevel=p.level||p.basicInfo?.level||"";
+  if(!playerName) throw new Error("not found");
+  box.innerHTML=`✅ <b>${playerName}</b><br>⭐ Level: <b>${playerLevel}</b><br>🆔 UID: ${uid}`;
+ }catch(e){
+  playerName="";playerLevel="";
+  box.innerHTML="❌ නම හොයාගන්න බැරි වුණා බං<br>UID එක හරිද බලලා ආයෙ try කරපන්";
+ }
+}
 
-function order(pack,price){
+const categories=[
+["👑 MEMBERSHIP",[["Weekly Lite",119,"🎁","blue"],["Weekly",545,"🎁","purple"],["Monthly",2749,"🎁","gold"],["VIP",3450,"👑","gold"],["Super VIP",5150,"👑","purple"]]],
+["💎 DIAMONDS",[["Diamond 25",90,"💎",""],["Diamond 100",325,"💎",""],["Diamond 310",999,"💎",""],["Diamond 520",1690,"💎",""],["Diamond 1060",3360,"💎",""],["Diamond 2180",6780,"💎",""],["Diamond 5600",16750,"💎",""],["Diamond 11500",34000,"💎",""]]],
+["🎁 BONUS PACK",[["Bonus 465 💎",1170,"🎁","blue"],["Bonus 780 💎",1960,"🎁","purple"],["Bonus 1590 💎",3950,"🎁","gold"],["Bonus 3270 💎",7970,"🎁","blue"],["Bonus 8400 💎",19600,"🎁","gold"]]],
+["⬆️ LEVEL UP PASS",[["Level 06 Pass",115,"⬆️","purple"],["Level 10 Pass",220,"⬆️","purple"],["Level 15 Pass",220,"⬆️","purple"],["Level 20 Pass",220,"⬆️","purple"],["Level 25 Pass",220,"⬆️","purple"],["Level 30 Pass",320,"⬆️","purple"]]]
+];
+
+let items=[],cart=[];
+categories.forEach(c=>c[1].forEach(p=>{items.push(p);cart.push(0);}));
+let index=0;
+document.getElementById("pages").innerHTML=categories.map((cat,ci)=>`
+<div class="page ${ci===0?"active":""}"><div class="grid">
+${cat[1].map(p=>{
+ const i=index++;
+ return `<div class="card"><div class="pic ${p[3]}">${p[2]}</div><h3>${p[0]}</h3>
+ <div class="price">${p[1].toLocaleString()}.00 LKR</div>
+ <div class="qty"><button onclick="change(${i},-1)">−</button><span id="q${i}">0</span><button onclick="change(${i},1)">+</button></div></div>`;
+}).join("")}
+</div></div>`).join("");
+
+function change(i,n){
+ cart[i]=Math.max(0,cart[i]+n);
+ document.getElementById("q"+i).textContent=cart[i];
+ update();
+}
+function update(){
+ let total=0,count=0,lines=[];
+ cart.forEach((q,i)=>{
+  if(q>0){total+=q*items[i][1];count+=q;lines.push(`${items[i][0]} x${q} = ${(q*items[i][1]).toLocaleString()} LKR`);}
+ });
+ document.getElementById("total").textContent=total.toLocaleString()+".00";
+ document.getElementById("wallet").textContent=total.toLocaleString()+".00 LKR";
+ document.getElementById("count").textContent=count;
+ document.getElementById("summary").innerHTML=lines.length?lines.join("<br>"):"තවම package එකක් select කරලා නෑ බං";
+}
+function checkout(){
  const uid=document.getElementById("uid").value.trim();
  if(!uid){alert("මුලින්ම UID එක දාපන් බං!");return;}
- const msg=encodeURIComponent(`SCOOBY TOPUP\nUID: ${uid}\nPackage: ${pack}\nPrice: ${price}`);
+ let lines=[],total=0;
+ cart.forEach((q,i)=>{if(q>0){total+=q*items[i][1];lines.push(`${items[i][0]} x${q} = ${q*items[i][1]} LKR`);}});
+ if(!lines.length){alert("Package එකක් select කරපන් බං!");return;}
+ const who=playerName?`\nName: ${playerName}\nLevel: ${playerLevel}`:"";
+ const msg=encodeURIComponent(`SCOOBY TOPUP\nUID: ${uid}${who}\n${lines.join("\n")}\nTotal: ${total} LKR`);
  window.open(`https://wa.me/${whatsapp}?text=${msg}`,"_blank");
 }
 </script>
