@@ -1,358 +1,286 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PANCHA TOP UP | Gaming Store</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scooby Top Up Store</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#090611;color:#fff;font-family:Arial,sans-serif}
-button{cursor:pointer;font-weight:bold}
-header{
- position:sticky;top:0;z-index:10;
- background:#160b24;border-bottom:1px solid #a600ff;
- padding:16px;display:flex;justify-content:space-between;
- align-items:center
-}
-.logo{font-size:23px;font-weight:900;color:#e36aff}
-.cart{background:#8700d6;color:white;border:0;padding:10px 15px;border-radius:8px}
-.screen{display:none;padding:25px 15px;min-height:75vh}
-.screen.active{display:block}
-.hero{
- text-align:center;padding:65px 15px;
- background:radial-gradient(circle,#4c126e,#100719 70%);
-}
-.hero h1{font-size:38px;color:#e46aff;text-shadow:0 0 15px purple}
-.hero p{margin:15px;color:#ddd}
-.btn{
- border:0;border-radius:8px;padding:14px 23px;
- background:linear-gradient(90deg,#7900dc,#ed009e);
- color:white;margin:8px
-}
-.container{max-width:850px;margin:auto}
-h2{text-align:center;color:#e66aff;margin:15px 0 25px}
-.games{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.game{
- background:linear-gradient(140deg,#28103b,#110a1b);
- border:1px solid #a32bd3;border-radius:12px;
- padding:24px 8px;text-align:center
-}
-.game .emoji{font-size:48px}
-.game h3{margin:12px 0}
-.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{
- background:#1a1026;border:1px solid #9633bd;
- padding:18px 9px;text-align:center;border-radius:10px
-}
-.card.selected{border:2px solid #00ff9d;box-shadow:0 0 12px #00ff9d}
-.price{color:#ffe45c;font-weight:bold;font-size:19px;margin:12px}
-.select{
- background:#9700d9;color:white;border:0;
- border-radius:7px;padding:11px;width:100%
-}
-.card.selected .select{background:#00a968}
-input{
- width:100%;padding:14px;margin:9px 0;
- background:#0c0712;color:white;border:1px solid #9132b5;
- border-radius:8px
-}
-.panel{
- max-width:550px;margin:15px auto;
- background:#1a1026;border:1px solid #9132b5;
- border-radius:12px;padding:20px
-}
-.summary{background:#0c0712;padding:15px;border-radius:8px;line-height:2;margin:15px 0}
-.whatsapp{
- background:#14c968;color:white;width:100%;
- border:0;padding:16px;border-radius:9px;font-size:17px
-}
-.nav{
- display:flex;justify-content:center;gap:8px;
- flex-wrap:wrap;margin:15px auto
-}
-.nav button{
- background:#21102e;color:white;border:1px solid #9c27c8;
- padding:11px;border-radius:7px
-}
-footer{text-align:center;padding:25px;background:#150a20;color:#aaa}
-@media(min-width:650px){
- .games{grid-template-columns:repeat(3,1fr)}
- .packages{grid-template-columns:repeat(3,1fr)}
-}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#020b2b;color:#fff}
+button{cursor:pointer}
+#welcome{min-height:100vh;text-align:center;padding:42px 18px 40px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 28%,#1266ff,#062a7a 45%,#01061f 78%)}
+#welcome:before{content:"🏭  🏗️  📦  🏢";position:absolute;bottom:8px;left:0;right:0;font-size:64px;opacity:.35;letter-spacing:18px}
+#welcome>*{position:relative;z-index:2}
+.fall{position:absolute;top:-30px;z-index:1;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#welcome h1{font-size:44px;font-style:italic;letter-spacing:1px;text-shadow:0 0 18px #38bdf8,0 0 45px #2563eb}
+.logo{width:315px;height:315px;max-width:88vw;margin:24px auto;border-radius:50%;border:3px solid #38bdf8;background:radial-gradient(circle,#0b2f7a,#01061f);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:pulse 1.5s infinite alternate}
+@keyframes pulse{from{transform:scale(1);box-shadow:0 0 28px #2563eb,inset 0 0 35px #1d4ed8}to{transform:scale(1.04);box-shadow:0 0 65px #38bdf8,inset 0 0 45px #2563eb}}
+.logo b{font-size:58px;font-style:italic;text-shadow:0 0 20px #38bdf8}
+.logo span{font-size:92px;filter:drop-shadow(0 0 20px #38bdf8)}
+.logo strong{font-size:34px;font-style:italic;color:#38bdf8}
+.logo small{letter-spacing:2px;margin-top:5px}
+.timeBox{max-width:380px;margin:16px auto;background:#0b3aa8cc;border:1px solid #38bdf8;border-radius:16px;padding:16px;box-shadow:0 0 25px #2563eb88}
+.timeBox h2{font-size:38px;margin:4px}
+.happy{font-size:27px;font-style:italic;font-weight:bold;margin:18px;text-shadow:0 0 15px #38bdf8}
+.enter{width:280px;max-width:90vw;padding:17px;border:2px solid #bae6fd;border-radius:8px;background:linear-gradient(90deg,#0757e8,#1297ff);color:#fff;font-size:21px;font-style:italic;font-weight:bold;box-shadow:0 0 30px #2563eb}
+#store{display:none;max-width:760px;margin:auto;padding:0 14px 120px;background:radial-gradient(circle at 80% 10%,#0b3aa8,#020b2b 55%)}
+.open{text-align:center;padding:13px;font-size:15px}
+.open i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#22c55e;box-shadow:0 0 12px #22c55e;margin-right:7px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.mini{width:58px;height:58px;border-radius:50%;border:2px solid #38bdf8;background:#061f5c;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;font-style:italic}
+.mini span{font-size:20px}
+.brand b{font-size:22px;font-style:italic}.brand small{color:#7dd3fc}
+.download{background:linear-gradient(90deg,#0757e8,#1297ff);color:#fff;border:1px solid #38bdf8;border-radius:7px;padding:14px 16px;font-weight:bold}
+.tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#020b2bee;padding:12px 0}
+.tabs button{padding:13px 3px;border:1px solid #155eaa;border-radius:7px;background:#0a2463;color:#fff;font-weight:bold}
+.tabs button.active{background:linear-gradient(#1297ff,#0757e8);border-color:#7dd3fc;box-shadow:0 0 18px #2563eb}
+.hero h1{font-size:46px;font-style:italic;line-height:1.05;margin-top:18px}
+.hero h1 span{color:#38bdf8}
+.hero p{color:#dbeafe;line-height:1.6;margin:14px 0}
+.trust{font-weight:bold;margin:18px 0}
+.panel{background:#061f5ccc;border:1px solid #1d6fd1;border-radius:8px;padding:20px;margin:18px 0;box-shadow:inset 0 0 35px #0757e833}
+.panel h2,.section h2{font-size:34px;font-style:italic;margin-bottom:12px}
+.uidRow{display:flex;gap:10px;margin-top:10px}
+.uidRow input{flex:1;min-width:0;padding:16px;border-radius:7px;border:1px solid #38bdf8;background:#020b2b;color:#fff;font-size:16px}
+.uidRow button,.copy{background:linear-gradient(90deg,#0757e8,#1297ff);color:#fff;border:0;border-radius:7px;padding:0 20px;font-weight:bold}
+.small{color:#bfdbfe;font-size:14px;margin-top:12px;line-height:1.6}
+#found{display:none}
+.foundTag{color:#4ade80;font-weight:bold}
+.playerName{font-size:34px;font-weight:bold;letter-spacing:3px;margin:14px 0;word-break:break-word}
+.info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0}
+.info small{color:#93c5fd}.info b{display:block;margin-top:5px;font-size:18px}
+.another{background:#123a86;color:#fff;border:0;border-radius:7px;padding:13px 18px;font-weight:bold}
+.section{display:none;margin-top:24px}.section.active{display:block}
+.section p{color:#dbeafe;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:linear-gradient(#0a2b78,#061f5c);border:1px solid #1d6fd1;border-radius:8px;padding:18px 12px;text-align:center;box-shadow:inset 0 0 28px #0757e833}
+.pic{height:92px;display:flex;align-items:center;justify-content:center;font-size:62px;filter:drop-shadow(0 0 16px #38bdf8)}
+.card h3{font-size:30px;font-style:italic}
+.card small{color:#38bdf8}
+.price{font-size:22px;font-weight:bold;margin:12px}
+.add,.order{width:100%;padding:14px;border-radius:7px;color:#fff;font-weight:bold;margin-top:8px}
+.add{background:#123a86;border:1px solid #1d6fd1}
+.order{background:linear-gradient(90deg,#0757e8,#1297ff);border:0}
+.payRow{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #1d6fd1;padding:16px 0;line-height:1.7}
+.payRow small{color:#93c5fd}.copy{padding:12px 18px}
+footer{line-height:1.9;padding:24px 0;color:#dbeafe}
+footer a{color:#7dd3fc}
+#cartBar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;justify-content:space-between;align-items:center;gap:12px;background:#061f5c;border:1px solid #38bdf8;border-radius:14px;padding:13px;box-shadow:0 0 30px #000}
+#cartBar button{background:#25D366;color:#fff;border:0;border-radius:9px;padding:14px 18px;font-weight:bold}
+@media(max-width:420px){.hero h1{font-size:40px}.card h3{font-size:25px}.playerName{font-size:27px}}
 </style>
 </head>
 <body>
 
-<header>
-<div class="logo">🔥 PANCHA TOP UP</div>
-<button class="cart" onclick="showPage('order')">
-🛒 CART <span id="cartCount">0</span>
-</button>
-</header>
+<section id="welcome">
+<h1>WELCOME 2027</h1>
+<div class="logo"><b>SCOOBY</b><span>💎</span><strong>TOP UP STORE</strong><small>FREE FIRE DIAMOND TOP UP</small></div>
+<div class="timeBox">Sri Lanka time<h2 id="clock">--:--:--</h2><div id="date"></div></div>
+<div class="happy">Happy New Year 2027!</div>
+<button class="enter" onclick="enterStore()">Enter Store &nbsp;»</button>
+</section>
 
-<!-- HOME -->
-<section id="home" class="screen active">
+<main id="store">
+<div class="open"><i></i><b>Open Now</b>&nbsp; 8:00 AM to 11:00 PM</div>
+<div class="head">
+<div class="brand"><div class="mini"><b>SCOOBY</b><span>💎</span>TOP UP STORE</div><div><b>Scooby</b><br><small>Top Up Store</small></div></div>
+<button class="download" onclick="downloadApp()">📱 Download App</button>
+</div>
+
+<div class="tabs">
+<button class="active" onclick="showPage(0,this)">💎<br>Diamonds</button>
+<button onclick="showPage(1,this)">👑<br>Membership</button>
+<button onclick="showPage(2,this)">🎁<br>Bonus Pack</button>
+<button onclick="showPage(3,this)">⬆️<br>Level Up Pass</button>
+</div>
+
 <div class="hero">
-<div style="font-size:65px">👑</div>
-<h1>PANCHA TOP UP</h1>
-<p>YOUR GAMING TOP UP STORE</p>
-<p>💎 FAST • SAFE • EASY ⚡</p>
-<button class="btn" onclick="showPage('games')">
-START TOP UP ➜
-</button>
+<h1>Free Fire<br><span>Diamond Top Up</span></h1>
+<p>For SG and MY accounts. Choose your packs and send the order on WhatsApp.</p>
+<button class="download" onclick="downloadApp()">📱 Download App</button>
+<div class="trust">UID Only | No Password Needed | Top-up in 5 Minutes</div>
 </div>
-<div class="container">
-<h2>🎮 POPULAR GAMES</h2>
-<div class="games">
-<div class="game" onclick="selectGame('Free Fire')">
-<div class="emoji">🔥</div>
-<h3>FREE FIRE</h3>
-<button class="btn">TOP UP</button>
-</div>
-<div class="game" onclick="comingSoon('PUBG Mobile')">
-<div class="emoji">🎯</div>
-<h3>PUBG MOBILE</h3>
-<button class="btn">COMING SOON</button>
-</div>
-<div class="game" onclick="comingSoon('Mobile Legends')">
-<div class="emoji">⚔️</div>
-<h3>MOBILE LEGENDS</h3>
-<button class="btn">COMING SOON</button>
-</div>
-<div class="game" onclick="comingSoon('Call of Duty Mobile')">
-<div class="emoji">🎮</div>
-<h3>CALL OF DUTY</h3>
-<button class="btn">COMING SOON</button>
-</div>
-</div>
-</div>
-</section>
 
-<!-- GAME -->
-<section id="games" class="screen">
-<div class="container">
-<h2>🎮 SELECT YOUR GAME</h2>
-<div class="games">
-<div class="game" onclick="selectGame('Free Fire')">
-<div class="emoji">🔥</div><h3>FREE FIRE</h3>
-<button class="btn">SELECT</button>
-</div>
-<div class="game" onclick="comingSoon('PUBG Mobile')">
-<div class="emoji">🎯</div><h3>PUBG MOBILE</h3>
-<button class="btn">COMING SOON</button>
-</div>
-<div class="game" onclick="comingSoon('Mobile Legends')">
-<div class="emoji">⚔️</div><h3>MOBILE LEGENDS</h3>
-<button class="btn">COMING SOON</button>
-</div>
-</div>
-<button class="btn" onclick="showPage('home')">⬅ HOME</button>
-</div>
-</section>
-
-<!-- CATEGORY -->
-<section id="category" class="screen">
-<div class="container">
-<h2>🔥 FREE FIRE TOP UP</h2>
-<p style="text-align:center;color:#bbb">Select your package category</p>
-<div class="games">
-<div class="game" onclick="showPackages('membership')">
-<div class="emoji">👑</div>
-<h3>MEMBERSHIP</h3>
-<button class="btn">VIEW PACKS</button>
-</div>
-<div class="game" onclick="showPackages('diamonds')">
-<div class="emoji">💎</div>
-<h3>DIAMONDS</h3>
-<button class="btn">VIEW PACKS</button>
-</div>
-<div class="game" onclick="showPackages('bonus')">
-<div class="emoji">🎁</div>
-<h3>BONUS / LEVEL</h3>
-<button class="btn">VIEW PACKS</button>
-</div>
-</div>
-<button class="btn" onclick="showPage('games')">⬅ BACK</button>
-</div>
-</section>
-
-<!-- PACKAGES -->
-<section id="packages" class="screen">
-<div class="container">
-<h2 id="packageTitle">💎 PACKAGES</h2>
-<div class="packages" id="packageList"></div>
-<button class="btn" onclick="showPage('category')">⬅ BACK</button>
-<button class="btn" onclick="showPage('order')">NEXT ➜</button>
-</div>
-</section>
-
-<!-- ORDER -->
-<section id="order" class="screen">
-<div class="container">
-<h2>🛒 MY ORDER</h2>
 <div class="panel">
-<label>Your Name</label>
-<input id="customer" placeholder="Enter your name">
-<label>Free Fire Player UID</label>
-<input id="uid" placeholder="Enter Player UID" inputmode="numeric">
-<label>Server</label>
-<select id="server" style="width:100%;padding:13px;background:#0c0712;color:white;border:1px solid #9132b5;border-radius:8px">
-<option value="SG/MY">SG / MY</option>
-</select>
-<div class="summary">
-<h3>📦 SELECTED PACKAGES</h3>
-<div id="orderItems">No packages selected</div>
-<hr>
-<strong>TOTAL: LKR <span id="total">0</span></strong>
+<h2>Check Your ID</h2>
+<div id="checkForm">
+<label>Free Fire UID</label>
+<div class="uidRow"><input id="uid" inputmode="numeric" placeholder="Example: 1234567890"><button id="checkBtn" onclick="checkID()">🔍 Check ID</button></div>
+<p class="small" id="checkMsg">Your UID is under your name on your Free Fire profile.</p>
 </div>
-<button class="btn" onclick="clearCart()">CLEAR ALL</button>
-<button class="whatsapp" onclick="sendOrder()">💬 ORDER VIA WHATSAPP</button>
+<div id="found">
+<div class="foundTag">✓ Account found</div>
+<div class="playerName" id="playerName"></div>
+<div class="info">
+<div><small>UID</small><b id="infoUid"></b></div>
+<div><small>Region</small><b id="infoRegion">SG</b></div>
+<div><small>Level</small><b id="infoLevel"></b></div>
 </div>
-<button class="btn" onclick="showPage('category')">⬅ BACK</button>
+<p class="small">Your UID and nickname are added to your WhatsApp order.</p>
+<button class="another" onclick="resetID()">Use another ID</button>
 </div>
-</section>
+</div>
+
+<div id="pages"></div>
+
+<div class="panel">
+<h2>How to order</h2>
+<p class="small"><b>1</b> &nbsp;Check your ID<br><b>2</b> &nbsp;Add packs or press Order<br><b>3</b> &nbsp;Pay and send the payment screenshot on WhatsApp</p>
+</div>
+
+<div class="panel">
+<h2>Payment details</h2>
+<p class="small">Send the payment screenshot after paying</p>
+<div class="payRow"><div><small>Bank</small><br><b>Peoples Bank</b><br><small>Acc No</small><br><b>254200190100909</b><br><small>Name</small><br><b>P.R. Shamika Pramod Kalhara</b></div><button class="copy" onclick="copyText('254200190100909',this)">Copy</button></div>
+<div class="payRow"><div><small>Mobile payment</small><br><b>eZ Cash</b><br><small>eZ Cash number</small><br><b>0765642848</b></div><button class="copy" onclick="copyText('0765642848',this)">Copy</button></div>
+</div>
 
 <footer>
-<h3 style="color:#e36aff">👑 PANCHA TOP UP</h3>
-<p>YOUR GAMING STORE</p>
-<p>© 2027 PANCHA TOP UP</p>
+<b>Scooby Top Up Store</b><br>
+Free Fire SG/MY, Sri Lanka<br>
+<a href="#" onclick="showWelcome();return false">Show the welcome page again</a><br><br>
+WhatsApp<br>
+<a href="https://wa.me/94774480492">0774480492</a> &nbsp; <a href="https://wa.me/94741445216">0741445216</a>
 </footer>
+</main>
+
+<div id="cartBar"><div id="cartText"></div><button onclick="checkoutCart()">WhatsApp Order</button></div>
 
 <script>
-const products={
-membership:[
-["Weekly Lite",130],
-["Weekly",570],
-["Monthly",2850],
-["VIP",3450],
-["Super VIP",5150]
-],
-diamonds:[
-["25 Diamonds",90],
-["100 Diamonds",330],
-["310 Diamonds",985],
-["520 Diamonds",1650],
-["1,060 Diamonds",3240],
-["2,180 Diamonds",6550],
-["5,600 Diamonds",16190],
-["11,500 Diamonds",33280]
-],
-bonus:[
-["465 Diamonds",1170],
-["780 Diamonds",1960],
-["1,590 Diamonds",3950],
-["3,270 Diamonds",7970],
-["8,400 Diamonds",19600],
-["Level 06",120],
-["Level 15",225],
-["Level 30",330]
-]
-};
+const whatsapp="94774480492";
+let playerName="",playerLevel="",playerRegion="SG",cart={};
 
-let cart=[];
-let currentCategory="";
+for(let i=0;i<26;i++){
+ const s=document.createElement("span");
+ s.className="fall";s.textContent=["✨","💎","⭐"][i%3];
+ s.style.left=Math.random()*100+"%";
+ s.style.animationDuration=(3+Math.random()*5)+"s";
+ s.style.animationDelay=(-Math.random()*6)+"s";
+ document.getElementById("welcome").appendChild(s);
+}
+function tick(){
+ const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Colombo"}));
+ document.getElementById("clock").textContent=now.toLocaleTimeString("en-US");
+ document.getElementById("date").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+setInterval(tick,1000);tick();
 
-function showPage(id){
-document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-window.scrollTo(0,0);
+function enterStore(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("store").style.display="block";
+ window.scrollTo(0,0);
+}
+function showWelcome(){
+ document.getElementById("store").style.display="none";
+ document.getElementById("welcome").style.display="block";
+ window.scrollTo(0,0);
+}
+function downloadApp(){
+ alert("Tap the browser menu and choose Add to Home Screen to save this app on your phone.");
+}
+function showPage(n,btn){
+ document.querySelectorAll(".section").forEach((p,i)=>p.classList.toggle("active",i===n));
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+}
+async function checkID(){
+ const uid=document.getElementById("uid").value.trim();
+ const btn=document.getElementById("checkBtn"),msg=document.getElementById("checkMsg");
+ if(!uid){alert("Enter your UID first!");return;}
+ btn.textContent="◌ Checking...";btn.disabled=true;
+ msg.textContent="Checking your ID...";
+ try{
+  const res=await fetch("https://auraffxserverinfocheckerapi.onrender.com/api/player?uid="+encodeURIComponent(uid));
+  const data=await res.json();
+  const p=data.player||data.data||data;
+  playerName=p.name||p.nickname||p.basicInfo?.nickname||"";
+  playerLevel=p.level||p.basicInfo?.level||"";
+  playerRegion=p.region||p.basicInfo?.region||"SG";
+  if(!playerName) throw new Error("not found");
+  document.getElementById("playerName").textContent=playerName;
+  document.getElementById("infoUid").textContent=uid;
+  document.getElementById("infoRegion").textContent=playerRegion;
+  document.getElementById("infoLevel").textContent=playerLevel;
+  document.getElementById("checkForm").style.display="none";
+  document.getElementById("found").style.display="block";
+ }catch(e){
+  msg.textContent="Account not found. Check the UID and try again.";
+ }
+ btn.textContent="🔍 Check ID";btn.disabled=false;
+}
+function resetID(){
+ playerName="";playerLevel="";
+ document.getElementById("uid").value="";
+ document.getElementById("found").style.display="none";
+ document.getElementById("checkForm").style.display="block";
 }
 
-function comingSoon(game){
-alert(game+" packages are coming soon!");
+const categories=[
+["Diamonds","Pick an amount. Add several packs or order one straight away.",[
+["25","Diamonds",90,"💎💎"],["100","Diamonds",330,"💎💎💎"],["310","Diamonds",985,"💎💎💎"],["520","Diamonds",1650,"💎💎💎💎"],
+["1,060","Diamonds",3240,"💎💎💎💎"],["2,180","Diamonds",6550,"💎💎💎💎💎"],["5,600","Diamonds",16190,"🧰"],["11,500","Diamonds",33280,"🧰"]]],
+["Membership","Weekly, monthly and VIP memberships.",[
+["Weekly Lite","Membership",130,"🎫"],["Weekly","Membership",570,"🎫"],["Monthly","Membership",2850,"🎫"],["VIP","Membership",3450,"👑"],["Super VIP","Membership",5150,"👑"]]],
+["Bonus Pack (One Time)","One-time packs, so each can be added once per order.",[
+["465","Bonus Pack",1170,"🎁"],["780","Bonus Pack",1960,"🎁"],["1,590","Bonus Pack",3950,"🎁"],["3,270","Bonus Pack",7970,"🎁"],["8,400","Bonus Pack",19600,"🎁"]]],
+["Level Up Pass","Choose the pass that matches your level.",[
+["Level 06","Level Up Pass",120,"🛡️"],["Level 10","Level Up Pass",225,"🛡️"],["Level 15","Level Up Pass",225,"🛡️"],
+["Level 20","Level Up Pass",225,"🛡️"],["Level 25","Level Up Pass",225,"🛡️"],["Level 30","Level Up Pass",330,"🛡️"]]]
+];
+
+let items=[];
+categories.forEach(c=>c[2].forEach(p=>items.push(p)));
+let idx=0;
+document.getElementById("pages").innerHTML=categories.map((cat,ci)=>`
+<section class="section ${ci===0?"active":""}">
+<h2>${cat[0]}</h2><p>${cat[1]}</p><div class="grid">
+${cat[2].map(p=>{
+ const i=idx++;
+ return `<div class="card"><div class="pic">${p[3]}</div><h3>${p[0]}</h3><small>${p[1]}</small>
+ <div class="price">Rs.${p[2].toLocaleString()}</div>
+ <button class="add" id="add${i}" onclick="addItem(${i})">+ Add</button>
+ <button class="order" onclick="orderOne(${i})">💬 Order</button></div>`;
+}).join("")}
+</div></section>`).join("");
+
+function addItem(i){
+ cart[i]=(cart[i]||0)+1;
+ document.getElementById("add"+i).textContent="+ Add ("+cart[i]+")";
+ updateCart();
 }
-
-function selectGame(game){
-if(game==="Free Fire"){
-showPage("category");
-}
-}
-
-function showPackages(category){
-currentCategory=category;
-const names={
-membership:"👑 MEMBERSHIP PACKAGES",
-diamonds:"💎 DIAMOND PACKAGES",
-bonus:"🎁 BONUS / LEVEL PACKAGES"
-};
-document.getElementById("packageTitle").innerText=names[category];
-
-document.getElementById("packageList").innerHTML=
-products[category].map((p,i)=>{
-const key=category+"-"+i;
-const exists=cart.some(x=>x.key===key);
-return `
-<div class="card ${exists?'selected':''}" id="card-${key}">
-<h3>${p[0]}</h3>
-<div class="price">LKR ${p[1].toLocaleString("en-US")}</div>
-<button class="select" onclick="togglePack('${category}',${i})">
-${exists?'✓ SELECTED':'SELECT PACK'}
-</button>
-</div>`;
-}).join("");
-
-showPage("packages");
-}
-
-function togglePack(category,i){
-const p=products[category][i];
-const key=category+"-"+i;
-const index=cart.findIndex(x=>x.key===key);
-
-if(index>=0){
-cart.splice(index,1);
-}else{
-cart.push({key,name:p[0],price:p[1]});
-}
-showPackages(category);
-}
-
 function updateCart(){
-document.getElementById("cartCount").innerText=cart.length;
-const total=cart.reduce((s,p)=>s+p.price,0);
-document.getElementById("total").innerText=total.toLocaleString("en-US");
-document.getElementById("orderItems").innerHTML=cart.length?
-cart.map(p=>p.name+" - LKR "+p.price.toLocaleString("en-US")).join("<br>"):
-"No packages selected";
+ let count=0,total=0;
+ Object.entries(cart).forEach(([i,q])=>{count+=q;total+=q*items[i][2];});
+ const bar=document.getElementById("cartBar");
+ bar.style.display=count?"flex":"none";
+ document.getElementById("cartText").innerHTML=`<b>${count} pack</b><br>Total Rs.${total.toLocaleString()}`;
 }
-
-function clearCart(){
-cart=[];
-updateCart();
-if(currentCategory)showPackages(currentCategory);
+function makeMsg(lines,total){
+ const uid=document.getElementById("uid").value.trim();
+ if(!uid){alert("Enter your UID first!");window.scrollTo({top:0,behavior:"smooth"});return null;}
+ const who=playerName?`\nName: ${playerName}\nRegion: ${playerRegion}\nLevel: ${playerLevel}`:"";
+ return encodeURIComponent(`SCOOBY TOP UP STORE\nUID: ${uid}${who}\n${lines.join("\n")}\nTotal: Rs.${total.toLocaleString()}`);
 }
-
-function sendOrder(){
-const name=document.getElementById("customer").value.trim();
-const uid=document.getElementById("uid").value.trim();
-const server=document.getElementById("server").value;
-
-if(!name||!uid||!cart.length){
-alert("Please enter your name, UID and select packages.");
-return;
+function orderOne(i){
+ const msg=makeMsg([`${items[i][0]} ${items[i][1]} = Rs.${items[i][2].toLocaleString()}`],items[i][2]);
+ if(msg) window.open(`https://wa.me/${whatsapp}?text=${msg}`,"_blank");
 }
-
-const total=cart.reduce((s,p)=>s+p.price,0);
-const list=cart.map(p=>p.name+" - LKR "+p.price.toLocaleString("en-US")).join("\n");
-
-const message=
-"🔥 PANCHA TOP UP ORDER\n\n"+
-"Name: "+name+"\n"+
-"Game: Free Fire\n"+
-"UID: "+uid+"\n"+
-"Server: "+server+"\n\n"+
-"PACKAGES:\n"+list+
-"\n\nTOTAL: LKR "+total.toLocaleString("en-US");
-
-window.open("https://wa.me/94774480492?text="+encodeURIComponent(message),"_blank");
+function checkoutCart(){
+ let lines=[],total=0;
+ Object.entries(cart).forEach(([i,q])=>{
+  total+=q*items[i][2];
+  lines.push(`${items[i][0]} ${items[i][1]} x${q} = Rs.${(q*items[i][2]).toLocaleString()}`);
+ });
+ const msg=makeMsg(lines,total);
+ if(msg) window.open(`https://wa.me/${whatsapp}?text=${msg}`,"_blank");
 }
-
-const originalUpdate=updateCart;
-updateCart=function(){
-originalUpdate();
-};
-updateCart();
+async function copyText(text,btn){
+ try{await navigator.clipboard.writeText(text);}catch(e){}
+ btn.textContent="Copied ✓";
+ setTimeout(()=>btn.textContent="Copy",1500);
+}
 </script>
 </body>
 </html>
