@@ -3,31 +3,40 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PANCHA TOP UP</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080412;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:22px;background:#10091e;border-bottom:2px solid #a020f0}
-.logo{font-size:30px;font-weight:900;color:#d65cff;text-shadow:0 0 15px #a000ff}
-.hero{text-align:center;padding:45px 10px;background:radial-gradient(circle,#37105d,#080412)}
-.hero h1{font-size:32px;color:#e7a5ff;text-shadow:0 0 15px purple}
-.hero p{color:#ddd;margin-top:12px}
-.section{max-width:900px;margin:auto;padding:22px 12px}
-.section h2{text-align:center;color:#df78ff;margin-bottom:20px}
-.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:linear-gradient(135deg,#241039,#10091b);border:1px solid #a52bdb;border-radius:12px;padding:17px 8px;text-align:center}
-.card h3{font-size:16px;margin-bottom:10px}
-.price{color:#ffe45c;font-size:19px;font-weight:bold}
+body{background:#080411;color:white;font-family:Arial,sans-serif}
 button{cursor:pointer}
-.order{background:linear-gradient(90deg,#9b00d6,#e0009b);color:white;border:0;border-radius:7px;padding:11px;width:100%;margin-top:12px;font-weight:bold}
-.order:hover{filter:brightness(1.3)}
-.form-box{background:#1a1025;border:1px solid #a52bdb;border-radius:12px;padding:20px}
-input{width:100%;padding:14px;margin:9px 0;background:#080412;border:1px solid #7837a3;color:white;border-radius:7px}
-.whatsapp{width:100%;padding:15px;background:#16bd65;color:white;border:0;border-radius:8px;font-size:16px;font-weight:bold;margin-top:12px}
-#selected{color:#e9a4ff;margin:12px 0}
-footer{text-align:center;padding:25px;background:#10091e;color:#aaa;margin-top:25px}
-@media(min-width:600px){.packages{grid-template-columns:repeat(3,1fr)}}
+header{text-align:center;padding:20px;background:#150725;border-bottom:2px solid #b000ff}
+.logo{font-size:29px;font-weight:900;color:#e45cff;text-shadow:0 0 15px #c000ff}
+header p{margin-top:8px;color:#ddd}
+.page{display:none;min-height:80vh;padding:25px 15px}
+.page.active{display:block}
+.welcome{text-align:center;min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(circle,#551080,#10051d 65%,#05020a)}
+.welcome h1{font-size:36px;color:#ef83ff;text-shadow:0 0 20px #d000ff;margin:20px 0}
+.welcome p{margin:10px;color:#ddd}
+.hero-icon{font-size:75px}
+.btn{background:linear-gradient(90deg,#8500df,#ed009e);border:1px solid #e879ff;color:white;padding:14px 25px;border-radius:10px;font-weight:bold;margin:10px}
+h2{text-align:center;color:#eb7aff;margin:15px 0 25px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:750px;margin:auto}
+.card{background:linear-gradient(145deg,#29103c,#10091c);border:1px solid #a62bd1;border-radius:12px;padding:18px 9px;text-align:center}
+.card.selected{border:2px solid #00ff99;box-shadow:0 0 15px #00ff99}
+.card h3{font-size:16px;margin-bottom:12px}
+.price{font-size:19px;color:#ffe45c;font-weight:bold}
+.select{background:#a000e8;color:white;border:0;border-radius:7px;padding:11px 5px;width:100%;margin-top:12px;font-weight:bold}
+.card.selected .select{background:#00ad67}
+.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;padding:12px;background:#100619}
+.nav button{background:#241033;border:1px solid #a000e8;color:white;padding:12px;border-radius:8px;font-weight:bold}
+.nav button.active{background:#9d00df}
+.form{max-width:550px;margin:20px auto;background:#1b1028;padding:20px;border:1px solid #a52bdb;border-radius:12px}
+input{width:100%;padding:14px;margin:8px 0;background:#090511;border:1px solid #a52bdb;border-radius:7px;color:white}
+.summary{margin:15px 0;padding:15px;background:#0d0715;border-radius:8px;line-height:1.9}
+.whatsapp{width:100%;padding:16px;background:#12c968;color:white;border:0;border-radius:9px;font-size:17px;font-weight:bold}
+.total{color:#ffe45c;font-size:22px;font-weight:bold}
+footer{text-align:center;padding:20px;background:#100619;color:#aaa}
+@media(min-width:600px){.cards{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -37,99 +46,194 @@ footer{text-align:center;padding:25px;background:#10091e;color:#aaa;margin-top:2
 <p>FREE FIRE DIAMONDS STORE</p>
 </header>
 
-<div class="hero">
-<h1>💎 FREE FIRE TOP UP</h1>
-<p>⚡ FAST • SAFE • EASY ⚡</p>
-<p>UID ONLY | SRI LANKA</p>
-</div>
+<!-- WELCOME PAGE -->
+<section id="welcome" class="page welcome active">
+<div class="hero-icon">👑</div>
+<h1>PANCHA TOP UP</h1>
+<p>FREE FIRE TOP UP STORE</p>
+<p>💎 FAST • SAFE • EASY ⚡</p>
+<button class="btn" onclick="go('membership')">
+ENTER STORE ➜
+</button>
+<p>WELCOME TO OUR STORE</p>
+</section>
 
-<div class="section">
-<h2>💎 DIAMOND PACKAGES</h2>
-<div class="packages" id="diamonds"></div>
-</div>
+<!-- NAVIGATION -->
+<nav class="nav" id="navigation" style="display:none">
+<button onclick="go('membership')">👑 MEMBERSHIP</button>
+<button onclick="go('diamonds')">💎 DIAMONDS</button>
+<button onclick="go('bonus')">🎁 BONUS / LEVEL</button>
+<button onclick="go('order')">🛒 MY ORDER</button>
+</nav>
 
-<div class="section">
-<h2>🎁 BONUS / LEVEL</h2>
-<div class="packages" id="bonus"></div>
-</div>
-
-<div class="section">
+<!-- MEMBERSHIP PAGE -->
+<section id="membership" class="page">
 <h2>👑 MEMBERSHIP PACKAGES</h2>
-<div class="packages" id="membership"></div>
+<div class="cards" id="membershipCards"></div>
+<button class="btn" onclick="go('diamonds')">NEXT: DIAMONDS ➜</button>
+</section>
+
+<!-- DIAMONDS PAGE -->
+<section id="diamonds" class="page">
+<h2>💎 DIAMOND PACKAGES</h2>
+<div class="cards" id="diamondCards"></div>
+<button class="btn" onclick="go('membership')">⬅ BACK</button>
+<button class="btn" onclick="go('bonus')">NEXT: BONUS ➜</button>
+</section>
+
+<!-- BONUS PAGE -->
+<section id="bonus" class="page">
+<h2>🎁 BONUS / LEVEL PACKAGES</h2>
+<div class="cards" id="bonusCards"></div>
+<button class="btn" onclick="go('diamonds')">⬅ BACK</button>
+<button class="btn" onclick="go('order')">NEXT: MY ORDER ➜</button>
+</section>
+
+<!-- ORDER PAGE -->
+<section id="order" class="page">
+<h2>🛒 MY ORDER</h2>
+<div class="form">
+<input id="customer" placeholder="Enter Your Name">
+<input id="uid" placeholder="Free Fire Player UID" inputmode="numeric">
+
+<div class="summary">
+<h3>📦 SELECTED PACKAGES</h3>
+<div id="items">No packages selected</div>
+<hr>
+<p class="total">TOTAL: LKR <span id="total">0</span></p>
 </div>
 
-<div class="section">
-<h2>🎮 PLACE YOUR ORDER</h2>
-<div class="form-box">
-<input id="uid" placeholder="Enter Free Fire Player UID" inputmode="numeric">
-<input id="name" placeholder="Enter Your Name">
-<p id="selected">Select your package above</p>
+<button class="btn" onclick="clearOrder()">CLEAR ALL</button>
 <button class="whatsapp" onclick="sendOrder()">💬 ORDER VIA WHATSAPP</button>
 </div>
-</div>
+<button class="btn" onclick="go('bonus')">⬅ BACK</button>
+</section>
 
 <footer>
-<h2 style="color:#d65cff">🔥 PANCHA TOP UP</h2>
-<p>POWER UP YOUR GAME ⚡</p>
+<h3 style="color:#e45cff">👑 PANCHA TOP UP</h3>
+<p>⚡ POWER UP YOUR GAME ⚡</p>
 <p>© 2027 PANCHA TOP UP</p>
 </footer>
 
 <script>
-const diamond=[
-["25","90"],["100","330"],["310","985"],
-["520","1,650"],["1,060","3,240"],
-["2,180","6,550"],["5,600","16,190"],
-["11,500","33,280"]
-];
+const data={
+membership:[
+["Weekly Lite",130],
+["Weekly",570],
+["Monthly",2850],
+["VIP",3450],
+["Super VIP",5150]
+],
+diamonds:[
+["25 Diamonds",90],
+["100 Diamonds",330],
+["310 Diamonds",985],
+["520 Diamonds",1650],
+["1,060 Diamonds",3240],
+["2,180 Diamonds",6550],
+["5,600 Diamonds",16190],
+["11,500 Diamonds",33280]
+],
+bonus:[
+["465 Diamonds",1170],
+["780 Diamonds",1960],
+["1,590 Diamonds",3950],
+["3,270 Diamonds",7970],
+["8,400 Diamonds",19600],
+["Level 06",120],
+["Level 15",225],
+["Level 30",330]
+]
+};
 
-const bonus=[
-["465","1,170"],["780","1,960"],
-["1,590","3,950"],["3,270","7,970"],
-["8,400","19,600"],["Lv 06","120"],
-["Lv 15","225"],["Lv 30","330"]
-];
+let selected=[];
 
-const membership=[
-["Weekly Lite","130"],["Weekly","570"],
-["Monthly","2,850"],["VIP","3,450"],
-["Super VIP","5,150"]
-];
+function go(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.getElementById("navigation").style.display=
+id==="welcome"?"none":"flex";
+window.scrollTo(0,0);
+}
 
-let selected="";
-
-function show(items,id){
-document.getElementById(id).innerHTML=items.map(x=>`
-<div class="card">
-<h3>💎 ${x[0]}</h3>
-<div class="price">LKR ${x[1]}</div>
-<button class="order" onclick="choose('${x[0]}','${x[1]}')">ORDER NOW</button>
+function render(items,id,category){
+document.getElementById(id).innerHTML=items.map((p,i)=>`
+<div class="card" id="${category}-${i}">
+<h3>${category==="membership"?"👑":category==="diamonds"?"💎":"🎁"} ${p[0]}</h3>
+<div class="price">LKR ${p[1].toLocaleString("en-US")}</div>
+<button class="select" onclick="toggle('${category}',${i})">
+SELECT PACK
+</button>
 </div>`).join("");
 }
 
-show(diamond,"diamonds");
-show(bonus,"bonus");
-show(membership,"membership");
+render(data.membership,"membershipCards","membership");
+render(data.diamonds,"diamondCards","diamonds");
+render(data.bonus,"bonusCards","bonus");
 
-function choose(product,price){
-selected=product+" - LKR "+price;
-document.getElementById("selected").innerText="Selected: "+selected;
-document.querySelector(".form-box").scrollIntoView({behavior:"smooth"});
+function toggle(category,index){
+const p=data[category][index];
+const key=category+"-"+index;
+const existing=selected.findIndex(x=>x.key===key);
+
+if(existing>=0){
+selected.splice(existing,1);
+}else{
+selected.push({
+key:key,
+name:p[0],
+price:p[1]
+});
+}
+
+const card=document.getElementById(key);
+const button=card.querySelector("button");
+card.classList.toggle("selected",existing<0);
+button.innerText=existing<0?"✓ SELECTED":"SELECT PACK";
+updateOrder();
+}
+
+function updateOrder(){
+const items=document.getElementById("items");
+const total=selected.reduce((sum,p)=>sum+p.price,0);
+
+items.innerHTML=selected.length?
+selected.map(p=>"💎 "+p.name+" - LKR "+p.price.toLocaleString("en-US")).join("<br>"):
+"No packages selected";
+
+document.getElementById("total").innerText=
+total.toLocaleString("en-US");
+}
+
+function clearOrder(){
+selected=[];
+document.querySelectorAll(".card").forEach(card=>{
+card.classList.remove("selected");
+card.querySelector("button").innerText="SELECT PACK";
+});
+updateOrder();
 }
 
 function sendOrder(){
+const name=document.getElementById("customer").value.trim();
 const uid=document.getElementById("uid").value.trim();
-const name=document.getElementById("name").value.trim();
 
-if(!uid||!name||!selected){
-alert("Please enter your name, UID and select a package!");
+if(!name||!uid||!selected.length){
+alert("Please enter your name, UID and select packages!");
 return;
 }
 
+const total=selected.reduce((s,p)=>s+p.price,0);
+const list=selected.map(p=>
+p.name+" - LKR "+p.price.toLocaleString("en-US")
+).join("\n");
+
 const msg=
-"🔥 PANCHA TOP UP ORDER\n"+
+"🔥 PANCHA TOP UP ORDER\n\n"+
 "Name: "+name+"\n"+
-"Free Fire UID: "+uid+"\n"+
-"Package: "+selected;
+"Player UID: "+uid+"\n\n"+
+"PACKAGES:\n"+list+
+"\n\nTOTAL: LKR "+total.toLocaleString("en-US");
 
 window.open(
 "https://wa.me/94774480492?text="+encodeURIComponent(msg),
