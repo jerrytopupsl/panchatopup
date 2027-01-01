@@ -1,92 +1,115 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PANCHA STORE</title><style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#22003d;color:#fff}
-.wrap{max-width:760px;margin:auto;padding:14px}
-.top{display:flex;align-items:center;gap:10px}.top img{width:58px;height:58px;object-fit:cover;border-radius:14px}
-.top small{display:block}.top b{font-size:21px}.login{margin-left:auto;background:linear-gradient(90deg,#c026d3,#7c3aed);color:#fff;border:0;border-radius:999px;padding:12px 16px;font-weight:bold}
-.banner{width:100%;border-radius:16px;margin:16px 0 0;display:block}
-.contact{background:#16002b;text-align:center;padding:9px;border-radius:0 0 14px 14px;font-size:14px}
-h2{text-align:center;font-weight:500;margin:24px 0 14px}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.game{background:#2d0052;border:1px solid #7e22ce;border-radius:20px;padding:14px 8px;text-align:center;min-height:205px}
-.game .ic{height:92px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:52px;margin:12px 0;background:linear-gradient(145deg,#2563eb,#7c3aed)}
-.game button,.price{background:linear-gradient(90deg,#e879f9,#7c3aed);color:#fff;border:0;width:100%;padding:11px;border-radius:999px;font-size:16px}
-.sec{background:#2d0052;border-radius:18px;padding:16px;margin:18px 0}
-.sec h3{color:#d946ef;font-size:25px;font-weight:500;margin:4px 0 16px}
-input{width:100%;padding:16px;border:0;border-radius:10px;background:#6d28d9;color:#fff;text-align:center;font-size:18px}
-input::placeholder{color:#ddd}.check{width:100%;padding:15px;border:0;border-radius:999px;background:#22c55e;color:#fff;font-size:18px;margin-top:14px}
-.note{color:#6ee7b7;text-align:center;line-height:1.6}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{border:1px solid #a21caf;border-radius:18px;padding:18px 12px;text-align:center;background:#30005a}
-.card .em{font-size:38px}.card p{min-height:22px}
-.price{margin:14px 0 10px}.price b{color:#facc15;font-size:19px}
-.qty{display:grid;grid-template-columns:48px 1fr 48px;background:#1e1b4b;border-radius:8px;overflow:hidden}
-.qty button{background:#7c3aed;color:#fff;border:0;font-size:22px;padding:10px}.qty span{padding:11px}
-.add{width:100%;padding:12px;border-radius:8px;border:1px solid #7c3aed;background:#1e1b4b;color:#fff;font-size:16px}
-.total{position:sticky;bottom:10px;background:linear-gradient(90deg,#c026d3,#7c3aed);border-radius:16px;padding:14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px #000}
-.total b{font-size:22px}.total button{margin-left:auto;background:#22c55e;color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:bold}
-@media(max-width:560px){.games{grid-template-columns:repeat(3,1fr);gap:8px}.game{font-size:14px;min-height:185px}.game .ic{height:76px}}
-</style></head><body><div class="wrap">
-<div class="top"><img src="IMG-20261231-WA5158.jpg">
-<div><small>welcome to</small><b>PANCHA STORE</b></div>
-<button class="login">Register or Login</button></div>
-<img class="banner" src="IMG-20261231-WA9077.jpg">
-<div class="contact">🟢 CONTACT US (WhatsApp) : 076 939 9923</div>
-<h2>Select your Game to Top up</h2>
-<div class="games" id="games"></div>
-<div class="sec" id="ff"><h3>1. Enter Player ID</h3>
-<input id="uid" inputmode="numeric" placeholder="Enter Player UID">
-<button class="check" onclick="checkUID()">Check UID</button>
-<p class="note" id="result">* ඔබගේ Free Fire නම බලාගන්න UID එක දාලා Check කරන්න</p></div>
-<div class="sec"><h3>2. Membership</h3><div class="grid" id="membership"></div></div>
-<div class="sec"><h3>3. Diamonds (SG/MY)</h3><div class="grid" id="diamonds"></div></div>
-<div class="sec"><h3>4. Bonus Pack (One Time)</h3><div class="grid" id="bonus"></div></div>
-<div class="sec"><h3>5. Level Up Pass</h3><div class="grid" id="level"></div></div>
-<div class="total"><div>Total<br><b id="total">LKR 0.00</b></div>
-<button onclick="checkout()">ORDER NOW ➜</button></div>
-<p style="text-align:center">⚡ UID එක විතරයි ඕනේ | ⚡ විනාඩි 5න් Topup එක<br>
-WhatsApp: 076 939 9923</p></div>
+<title>SCOOBY TOP UP STORE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#020617;color:#fff;overflow-x:hidden}
+#welcome{min-height:100vh;text-align:center;padding:35px 18px;background:radial-gradient(circle at 50% 35%,#075985,#020617 65%)}
+h1{font-size:42px;font-style:italic;text-shadow:0 0 20px #38bdf8,0 0 45px #2563eb}
+.logo{width:300px;height:300px;max-width:85vw;margin:28px auto;border-radius:50%;background:radial-gradient(circle,#082f49,#020617);border:3px solid #38bdf8;box-shadow:0 0 35px #0284c7,inset 0 0 35px #0369a1;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.logo b{font-size:52px;font-style:italic;text-shadow:0 0 18px #38bdf8}
+.logo span{font-size:78px;filter:drop-shadow(0 0 18px #38bdf8)}
+.logo strong{font-size:30px;color:#38bdf8;font-style:italic}
+.logo small{letter-spacing:2px;margin-top:6px}
+.time{background:#075985cc;border:1px solid #38bdf8;border-radius:16px;padding:16px;max-width:420px;margin:auto;box-shadow:0 0 25px #0369a1}
+.time h2{font-size:36px;margin:5px}
+.count{display:flex;justify-content:center;gap:10px;margin:18px 0}
+.count div{background:#075985;border-radius:12px;padding:12px;width:72px;box-shadow:0 0 18px #0369a1}
+.count b{font-size:30px;display:block}
+.enter{background:linear-gradient(90deg,#0284c7,#2563eb);color:#fff;border:0;padding:17px 45px;border-radius:12px;font-size:20px;font-weight:bold;font-style:italic;box-shadow:0 0 28px #0284c7;cursor:pointer}
+#store{display:none;max-width:1000px;margin:auto;padding:20px}
+#store h2{text-align:center;color:#38bdf8;margin:30px 0 15px;text-shadow:0 0 15px #0284c7}
+input{width:100%;padding:16px;border-radius:12px;border:2px solid #38bdf8;background:#082f49;color:#fff;font-size:17px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.card{background:#082f49;border:1px solid #38bdf8;border-radius:16px;padding:18px;text-align:center;box-shadow:0 0 16px #075985}
+.card h3{color:#7dd3fc}
+.card p{font-size:20px;font-weight:bold;margin:12px}
+.card button{width:100%;padding:12px;border:0;border-radius:10px;background:#25D366;color:#fff;font-weight:bold;cursor:pointer}
+footer{text-align:center;padding:30px;color:#bae6fd;line-height:1.8}
+</style>
+</head>
+<body>
+
+<section id="welcome">
+<h1>WELCOME 2027</h1>
+
+<div class="logo">
+<b>SCOOBY</b>
+<span>💎</span>
+<strong>TOP UP STORE</strong>
+<small>FREE FIRE DIAMOND TOP UP</small>
+</div>
+
+<div class="time">
+Sri Lanka time
+<h2 id="clock">--:--:--</h2>
+<div id="date"></div>
+</div>
+
+<p style="margin-top:18px">Countdown to January 1, 2028</p>
+<div class="count">
+<div><b id="d">00</b>Days</div>
+<div><b id="h">00</b>Hours</div>
+<div><b id="m">00</b>Minutes</div>
+<div><b id="s">00</b>Seconds</div>
+</div>
+
+<button class="enter" onclick="enterStore()">Enter Store »</button>
+</section>
+
+<main id="store">
+<h2>🔥 SCOOBY TOPUP 🔥</h2>
+<input id="uid" placeholder="Free Fire UID එක මෙතන type කරපන්">
+<div id="shop"></div>
+<footer>
+⚡ UID එක විතරයි ඕනේ | විනාඩි 5න් Topup එක<br>
+📞 0774480492 / 0741445216
+</footer>
+</main>
+
 <script>
-const WA="94769399923";let player="",cart={};
-const gamesData=[["FREE FIRE (SG)","🔥"],["FREE FIRE LEVEL UP","⬆️"],["FREE FIRE (Indonesia)","🔥"],["MOBILE LEGENDS","⚔️"],["FARLIGHT 84","🚀"],["VALORANT","🎯"]];
-games.innerHTML=gamesData.map(g=>`<div class="game">${g[0]}<div class="ic">${g[1]}</div><button onclick="document.getElementById('ff').scrollIntoView({behavior:'smooth'})">TOP UP</button></div>`).join("");
-const packs={
-membership:[["Weekly Lite",130],["Weekly",570],["Monthly",2850],["VIP",3450],["Super VIP",5150]],
-diamonds:[["25 Diamonds",90],["100 Diamonds",330],["310 Diamonds",985],["520 Diamonds",1650],["1,060 Diamonds",3240],["2,180 Diamonds",6550],["5,600 Diamonds",16190],["11,500 Diamonds",33280]],
-bonus:[["465 Bonus Pack",1170],["780 Bonus Pack",1960],["1,590 Bonus Pack",3950],["3,270 Bonus Pack",7970],["8,400 Bonus Pack",19600]],
-level:[["Level 06 Pass",120],["Level 10 Pass",225],["Level 15 Pass",225],["Level 20 Pass",225],["Level 25 Pass",225],["Level 30 Pass",330]]};
-  let all=[];
-Object.entries(packs).forEach(([id,list])=>{
-document.getElementById(id).innerHTML=list.map(x=>{
-let i=all.length;all.push(x);
-return `<div class="card"><div class="em">💎</div><p>${x[0]}</p>
-<div class="price"><b>LKR ${x[1].toLocaleString()}.00</b></div>
-<div class="qty"><button onclick="chg(${i},-1)">−</button>
-<span id="q${i}">1</span><button onclick="chg(${i},1)">+</button></div>
-<button class="add" id="a${i}" onclick="add(${i})">Add</button></div>`}).join("")});
-let qty=all.map(()=>1);
-function chg(i,d){qty[i]=Math.max(1,Math.min(99,qty[i]+d));
-document.getElementById("q"+i).textContent=qty[i]}
-function add(i){cart[i]=qty[i];
-document.getElementById("a"+i).textContent="Added ✓";
-let t=Object.entries(cart).reduce((s,[i,q])=>s+all[i][1]*q,0);
-total.textContent="LKR "+t.toLocaleString()+".00"}
-async function checkUID(){let u=uid.value.trim();
-if(u.length<6){result.textContent="⚠️ හරි UID එකක් දාන්න";return}
-result.textContent="⏳ Checking...";player="";
-try{let r=await fetch("https://api.isan.eu.org/nickname/ff?id="+u),
-j=await r.json();player=j.name||j.nickname||""}catch(e){}
-result.innerHTML=player?`✅ <b>${player}</b> (UID: ${u})`
-:"⚠️ නම හොයාගන්න බැරි වුණා, UID එක ආයෙ බලන්න"}
-  function checkout(){let u=uid.value.trim();
-if(u.length<6){alert("කලින් Player UID එක දාන්න");
-uid.focus();return}
-let items=Object.entries(cart);
-if(!items.length){alert("කලින් package එකක් Add කරන්න");return}
-let t=items.reduce((s,[i,q])=>s+all[i][1]*q,0);
-let m=`💎 PANCHA STORE ORDER\n\n🎮 UID: ${u}\n👤 Name: ${player||"-"}\n\n`+
-items.map(([i,q])=>`📦 ${all[i][0]} x${q} = LKR ${(all[i][1]*q).toLocaleString()}`).join("\n")+
-`\n\n💰 Total: LKR ${t.toLocaleString()}.00`;
-open("https://wa.me/"+WA+"?text="+encodeURIComponent(m))}
-</script></body></html>
+const whatsapp="94774480492";
+
+function enterStore(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("store").style.display="block";
+ window.scrollTo(0,0);
+}
+
+function tick(){
+ const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Colombo"}));
+ document.getElementById("clock").textContent=now.toLocaleTimeString("en-US");
+ document.getElementById("date").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ let diff=new Date(now.getFullYear()+1,0,1)-now;
+ const v=[Math.floor(diff/864e5),Math.floor(diff/36e5)%24,Math.floor(diff/6e4)%60,Math.floor(diff/1e3)%60];
+ ["d","h","m","s"].forEach((id,i)=>document.getElementById(id).textContent=String(v[i]).padStart(2,"0"));
+}
+setInterval(tick,1000);tick();
+
+const data={
+"💎 DIAMONDS":[["25 💎","Rs. 90"],["100 💎","Rs. 330"],["310 💎","Rs. 985"],["520 💎","Rs. 1,650"],["1,060 💎","Rs. 3,240"],["2,180 💎","Rs. 6,550"],["5,600 💎","Rs. 16,190"],["11,500 💎","Rs. 33,280"]],
+"👑 MEMBERSHIP":[["Weekly Lite","Rs. 130"],["Weekly","Rs. 570"],["Monthly","Rs. 2,850"],["VIP","Rs. 3,450"],["Super VIP","Rs. 5,150"]],
+"🎁 BONUS PACK":[["Bonus 465 💎","Rs. 1,170"],["Bonus 780 💎","Rs. 1,960"],["Bonus 1,590 💎","Rs. 3,950"],["Bonus 3,270 💎","Rs. 7,970"],["Bonus 8,400 💎","Rs. 19,600"]],
+"⬆️ LEVEL UP PASS":[["Level 06 Pass","Rs. 120"],["Level 10 Pass","Rs. 225"],["Level 15 Pass","Rs. 225"],["Level 20 Pass","Rs. 225"],["Level 25 Pass","Rs. 225"],["Level 30 Pass","Rs. 330"]]
+};
+
+let html="";
+for(let cat in data){
+ html+=`<h2>${cat}</h2><div class="grid">`+
+ data[cat].map(p=>`<div class="card"><h3>${p[0]}</h3><p>${p[1]}</p><button onclick="order('${p[0]}','${p[1]}')">WhatsApp Order</button></div>`).join("")+
+ `</div>`;
+}
+document.getElementById("shop").innerHTML=html;
+
+function order(pack,price){
+ const uid=document.getElementById("uid").value.trim();
+ if(!uid){alert("මුලින්ම UID එක දාපන් බං!");return;}
+ const msg=encodeURIComponent(`SCOOBY TOPUP\nUID: ${uid}\nPackage: ${pack}\nPrice: ${price}`);
+ window.open(`https://wa.me/${whatsapp}?text=${msg}`,"_blank");
+}
+</script>
+</body>
+</html>
