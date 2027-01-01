@@ -3,120 +3,224 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PANCHA TOP UP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PANCHA TOP UP | Gaming Store</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080411;color:white;font-family:Arial,sans-serif}
-button{cursor:pointer}
-header{text-align:center;padding:20px;background:#150725;border-bottom:2px solid #b000ff}
-.logo{font-size:29px;font-weight:900;color:#e45cff;text-shadow:0 0 15px #c000ff}
-header p{margin-top:8px;color:#ddd}
-.page{display:none;min-height:80vh;padding:25px 15px}
-.page.active{display:block}
-.welcome{text-align:center;min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(circle,#551080,#10051d 65%,#05020a)}
-.welcome h1{font-size:36px;color:#ef83ff;text-shadow:0 0 20px #d000ff;margin:20px 0}
-.welcome p{margin:10px;color:#ddd}
-.hero-icon{font-size:75px}
-.btn{background:linear-gradient(90deg,#8500df,#ed009e);border:1px solid #e879ff;color:white;padding:14px 25px;border-radius:10px;font-weight:bold;margin:10px}
-h2{text-align:center;color:#eb7aff;margin:15px 0 25px}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:750px;margin:auto}
-.card{background:linear-gradient(145deg,#29103c,#10091c);border:1px solid #a62bd1;border-radius:12px;padding:18px 9px;text-align:center}
-.card.selected{border:2px solid #00ff99;box-shadow:0 0 15px #00ff99}
-.card h3{font-size:16px;margin-bottom:12px}
-.price{font-size:19px;color:#ffe45c;font-weight:bold}
-.select{background:#a000e8;color:white;border:0;border-radius:7px;padding:11px 5px;width:100%;margin-top:12px;font-weight:bold}
-.card.selected .select{background:#00ad67}
-.nav{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;padding:12px;background:#100619}
-.nav button{background:#241033;border:1px solid #a000e8;color:white;padding:12px;border-radius:8px;font-weight:bold}
-.nav button.active{background:#9d00df}
-.form{max-width:550px;margin:20px auto;background:#1b1028;padding:20px;border:1px solid #a52bdb;border-radius:12px}
-input{width:100%;padding:14px;margin:8px 0;background:#090511;border:1px solid #a52bdb;border-radius:7px;color:white}
-.summary{margin:15px 0;padding:15px;background:#0d0715;border-radius:8px;line-height:1.9}
-.whatsapp{width:100%;padding:16px;background:#12c968;color:white;border:0;border-radius:9px;font-size:17px;font-weight:bold}
-.total{color:#ffe45c;font-size:22px;font-weight:bold}
-footer{text-align:center;padding:20px;background:#100619;color:#aaa}
-@media(min-width:600px){.cards{grid-template-columns:repeat(3,1fr)}}
+body{background:#090611;color:#fff;font-family:Arial,sans-serif}
+button{cursor:pointer;font-weight:bold}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#160b24;border-bottom:1px solid #a600ff;
+ padding:16px;display:flex;justify-content:space-between;
+ align-items:center
+}
+.logo{font-size:23px;font-weight:900;color:#e36aff}
+.cart{background:#8700d6;color:white;border:0;padding:10px 15px;border-radius:8px}
+.screen{display:none;padding:25px 15px;min-height:75vh}
+.screen.active{display:block}
+.hero{
+ text-align:center;padding:65px 15px;
+ background:radial-gradient(circle,#4c126e,#100719 70%);
+}
+.hero h1{font-size:38px;color:#e46aff;text-shadow:0 0 15px purple}
+.hero p{margin:15px;color:#ddd}
+.btn{
+ border:0;border-radius:8px;padding:14px 23px;
+ background:linear-gradient(90deg,#7900dc,#ed009e);
+ color:white;margin:8px
+}
+.container{max-width:850px;margin:auto}
+h2{text-align:center;color:#e66aff;margin:15px 0 25px}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.game{
+ background:linear-gradient(140deg,#28103b,#110a1b);
+ border:1px solid #a32bd3;border-radius:12px;
+ padding:24px 8px;text-align:center
+}
+.game .emoji{font-size:48px}
+.game h3{margin:12px 0}
+.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{
+ background:#1a1026;border:1px solid #9633bd;
+ padding:18px 9px;text-align:center;border-radius:10px
+}
+.card.selected{border:2px solid #00ff9d;box-shadow:0 0 12px #00ff9d}
+.price{color:#ffe45c;font-weight:bold;font-size:19px;margin:12px}
+.select{
+ background:#9700d9;color:white;border:0;
+ border-radius:7px;padding:11px;width:100%
+}
+.card.selected .select{background:#00a968}
+input{
+ width:100%;padding:14px;margin:9px 0;
+ background:#0c0712;color:white;border:1px solid #9132b5;
+ border-radius:8px
+}
+.panel{
+ max-width:550px;margin:15px auto;
+ background:#1a1026;border:1px solid #9132b5;
+ border-radius:12px;padding:20px
+}
+.summary{background:#0c0712;padding:15px;border-radius:8px;line-height:2;margin:15px 0}
+.whatsapp{
+ background:#14c968;color:white;width:100%;
+ border:0;padding:16px;border-radius:9px;font-size:17px
+}
+.nav{
+ display:flex;justify-content:center;gap:8px;
+ flex-wrap:wrap;margin:15px auto
+}
+.nav button{
+ background:#21102e;color:white;border:1px solid #9c27c8;
+ padding:11px;border-radius:7px
+}
+footer{text-align:center;padding:25px;background:#150a20;color:#aaa}
+@media(min-width:650px){
+ .games{grid-template-columns:repeat(3,1fr)}
+ .packages{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">🔥 PANCHA TOP UP</div>
-<p>FREE FIRE DIAMONDS STORE</p>
+<button class="cart" onclick="showPage('order')">
+🛒 CART <span id="cartCount">0</span>
+</button>
 </header>
 
-<!-- WELCOME PAGE -->
-<section id="welcome" class="page welcome active">
-<div class="hero-icon">👑</div>
+<!-- HOME -->
+<section id="home" class="screen active">
+<div class="hero">
+<div style="font-size:65px">👑</div>
 <h1>PANCHA TOP UP</h1>
-<p>FREE FIRE TOP UP STORE</p>
+<p>YOUR GAMING TOP UP STORE</p>
 <p>💎 FAST • SAFE • EASY ⚡</p>
-<button class="btn" onclick="go('membership')">
-ENTER STORE ➜
+<button class="btn" onclick="showPage('games')">
+START TOP UP ➜
 </button>
-<p>WELCOME TO OUR STORE</p>
+</div>
+<div class="container">
+<h2>🎮 POPULAR GAMES</h2>
+<div class="games">
+<div class="game" onclick="selectGame('Free Fire')">
+<div class="emoji">🔥</div>
+<h3>FREE FIRE</h3>
+<button class="btn">TOP UP</button>
+</div>
+<div class="game" onclick="comingSoon('PUBG Mobile')">
+<div class="emoji">🎯</div>
+<h3>PUBG MOBILE</h3>
+<button class="btn">COMING SOON</button>
+</div>
+<div class="game" onclick="comingSoon('Mobile Legends')">
+<div class="emoji">⚔️</div>
+<h3>MOBILE LEGENDS</h3>
+<button class="btn">COMING SOON</button>
+</div>
+<div class="game" onclick="comingSoon('Call of Duty Mobile')">
+<div class="emoji">🎮</div>
+<h3>CALL OF DUTY</h3>
+<button class="btn">COMING SOON</button>
+</div>
+</div>
+</div>
 </section>
 
-<!-- NAVIGATION -->
-<nav class="nav" id="navigation" style="display:none">
-<button onclick="go('membership')">👑 MEMBERSHIP</button>
-<button onclick="go('diamonds')">💎 DIAMONDS</button>
-<button onclick="go('bonus')">🎁 BONUS / LEVEL</button>
-<button onclick="go('order')">🛒 MY ORDER</button>
-</nav>
-
-<!-- MEMBERSHIP PAGE -->
-<section id="membership" class="page">
-<h2>👑 MEMBERSHIP PACKAGES</h2>
-<div class="cards" id="membershipCards"></div>
-<button class="btn" onclick="go('diamonds')">NEXT: DIAMONDS ➜</button>
+<!-- GAME -->
+<section id="games" class="screen">
+<div class="container">
+<h2>🎮 SELECT YOUR GAME</h2>
+<div class="games">
+<div class="game" onclick="selectGame('Free Fire')">
+<div class="emoji">🔥</div><h3>FREE FIRE</h3>
+<button class="btn">SELECT</button>
+</div>
+<div class="game" onclick="comingSoon('PUBG Mobile')">
+<div class="emoji">🎯</div><h3>PUBG MOBILE</h3>
+<button class="btn">COMING SOON</button>
+</div>
+<div class="game" onclick="comingSoon('Mobile Legends')">
+<div class="emoji">⚔️</div><h3>MOBILE LEGENDS</h3>
+<button class="btn">COMING SOON</button>
+</div>
+</div>
+<button class="btn" onclick="showPage('home')">⬅ HOME</button>
+</div>
 </section>
 
-<!-- DIAMONDS PAGE -->
-<section id="diamonds" class="page">
-<h2>💎 DIAMOND PACKAGES</h2>
-<div class="cards" id="diamondCards"></div>
-<button class="btn" onclick="go('membership')">⬅ BACK</button>
-<button class="btn" onclick="go('bonus')">NEXT: BONUS ➜</button>
+<!-- CATEGORY -->
+<section id="category" class="screen">
+<div class="container">
+<h2>🔥 FREE FIRE TOP UP</h2>
+<p style="text-align:center;color:#bbb">Select your package category</p>
+<div class="games">
+<div class="game" onclick="showPackages('membership')">
+<div class="emoji">👑</div>
+<h3>MEMBERSHIP</h3>
+<button class="btn">VIEW PACKS</button>
+</div>
+<div class="game" onclick="showPackages('diamonds')">
+<div class="emoji">💎</div>
+<h3>DIAMONDS</h3>
+<button class="btn">VIEW PACKS</button>
+</div>
+<div class="game" onclick="showPackages('bonus')">
+<div class="emoji">🎁</div>
+<h3>BONUS / LEVEL</h3>
+<button class="btn">VIEW PACKS</button>
+</div>
+</div>
+<button class="btn" onclick="showPage('games')">⬅ BACK</button>
+</div>
 </section>
 
-<!-- BONUS PAGE -->
-<section id="bonus" class="page">
-<h2>🎁 BONUS / LEVEL PACKAGES</h2>
-<div class="cards" id="bonusCards"></div>
-<button class="btn" onclick="go('diamonds')">⬅ BACK</button>
-<button class="btn" onclick="go('order')">NEXT: MY ORDER ➜</button>
+<!-- PACKAGES -->
+<section id="packages" class="screen">
+<div class="container">
+<h2 id="packageTitle">💎 PACKAGES</h2>
+<div class="packages" id="packageList"></div>
+<button class="btn" onclick="showPage('category')">⬅ BACK</button>
+<button class="btn" onclick="showPage('order')">NEXT ➜</button>
+</div>
 </section>
 
-<!-- ORDER PAGE -->
-<section id="order" class="page">
+<!-- ORDER -->
+<section id="order" class="screen">
+<div class="container">
 <h2>🛒 MY ORDER</h2>
-<div class="form">
-<input id="customer" placeholder="Enter Your Name">
-<input id="uid" placeholder="Free Fire Player UID" inputmode="numeric">
-
+<div class="panel">
+<label>Your Name</label>
+<input id="customer" placeholder="Enter your name">
+<label>Free Fire Player UID</label>
+<input id="uid" placeholder="Enter Player UID" inputmode="numeric">
+<label>Server</label>
+<select id="server" style="width:100%;padding:13px;background:#0c0712;color:white;border:1px solid #9132b5;border-radius:8px">
+<option value="SG/MY">SG / MY</option>
+</select>
 <div class="summary">
 <h3>📦 SELECTED PACKAGES</h3>
-<div id="items">No packages selected</div>
+<div id="orderItems">No packages selected</div>
 <hr>
-<p class="total">TOTAL: LKR <span id="total">0</span></p>
+<strong>TOTAL: LKR <span id="total">0</span></strong>
 </div>
-
-<button class="btn" onclick="clearOrder()">CLEAR ALL</button>
+<button class="btn" onclick="clearCart()">CLEAR ALL</button>
 <button class="whatsapp" onclick="sendOrder()">💬 ORDER VIA WHATSAPP</button>
 </div>
-<button class="btn" onclick="go('bonus')">⬅ BACK</button>
+<button class="btn" onclick="showPage('category')">⬅ BACK</button>
+</div>
 </section>
 
 <footer>
-<h3 style="color:#e45cff">👑 PANCHA TOP UP</h3>
-<p>⚡ POWER UP YOUR GAME ⚡</p>
+<h3 style="color:#e36aff">👑 PANCHA TOP UP</h3>
+<p>YOUR GAMING STORE</p>
 <p>© 2027 PANCHA TOP UP</p>
 </footer>
 
 <script>
-const data={
+const products={
 membership:[
 ["Weekly Lite",130],
 ["Weekly",570],
@@ -146,100 +250,109 @@ bonus:[
 ]
 };
 
-let selected=[];
+let cart=[];
+let currentCategory="";
 
-function go(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+function showPage(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
 document.getElementById(id).classList.add("active");
-document.getElementById("navigation").style.display=
-id==="welcome"?"none":"flex";
 window.scrollTo(0,0);
 }
 
-function render(items,id,category){
-document.getElementById(id).innerHTML=items.map((p,i)=>`
-<div class="card" id="${category}-${i}">
-<h3>${category==="membership"?"👑":category==="diamonds"?"💎":"🎁"} ${p[0]}</h3>
+function comingSoon(game){
+alert(game+" packages are coming soon!");
+}
+
+function selectGame(game){
+if(game==="Free Fire"){
+showPage("category");
+}
+}
+
+function showPackages(category){
+currentCategory=category;
+const names={
+membership:"👑 MEMBERSHIP PACKAGES",
+diamonds:"💎 DIAMOND PACKAGES",
+bonus:"🎁 BONUS / LEVEL PACKAGES"
+};
+document.getElementById("packageTitle").innerText=names[category];
+
+document.getElementById("packageList").innerHTML=
+products[category].map((p,i)=>{
+const key=category+"-"+i;
+const exists=cart.some(x=>x.key===key);
+return `
+<div class="card ${exists?'selected':''}" id="card-${key}">
+<h3>${p[0]}</h3>
 <div class="price">LKR ${p[1].toLocaleString("en-US")}</div>
-<button class="select" onclick="toggle('${category}',${i})">
-SELECT PACK
+<button class="select" onclick="togglePack('${category}',${i})">
+${exists?'✓ SELECTED':'SELECT PACK'}
 </button>
-</div>`).join("");
+</div>`;
+}).join("");
+
+showPage("packages");
 }
 
-render(data.membership,"membershipCards","membership");
-render(data.diamonds,"diamondCards","diamonds");
-render(data.bonus,"bonusCards","bonus");
+function togglePack(category,i){
+const p=products[category][i];
+const key=category+"-"+i;
+const index=cart.findIndex(x=>x.key===key);
 
-function toggle(category,index){
-const p=data[category][index];
-const key=category+"-"+index;
-const existing=selected.findIndex(x=>x.key===key);
-
-if(existing>=0){
-selected.splice(existing,1);
+if(index>=0){
+cart.splice(index,1);
 }else{
-selected.push({
-key:key,
-name:p[0],
-price:p[1]
-});
+cart.push({key,name:p[0],price:p[1]});
+}
+showPackages(category);
 }
 
-const card=document.getElementById(key);
-const button=card.querySelector("button");
-card.classList.toggle("selected",existing<0);
-button.innerText=existing<0?"✓ SELECTED":"SELECT PACK";
-updateOrder();
-}
-
-function updateOrder(){
-const items=document.getElementById("items");
-const total=selected.reduce((sum,p)=>sum+p.price,0);
-
-items.innerHTML=selected.length?
-selected.map(p=>"💎 "+p.name+" - LKR "+p.price.toLocaleString("en-US")).join("<br>"):
+function updateCart(){
+document.getElementById("cartCount").innerText=cart.length;
+const total=cart.reduce((s,p)=>s+p.price,0);
+document.getElementById("total").innerText=total.toLocaleString("en-US");
+document.getElementById("orderItems").innerHTML=cart.length?
+cart.map(p=>p.name+" - LKR "+p.price.toLocaleString("en-US")).join("<br>"):
 "No packages selected";
-
-document.getElementById("total").innerText=
-total.toLocaleString("en-US");
 }
 
-function clearOrder(){
-selected=[];
-document.querySelectorAll(".card").forEach(card=>{
-card.classList.remove("selected");
-card.querySelector("button").innerText="SELECT PACK";
-});
-updateOrder();
+function clearCart(){
+cart=[];
+updateCart();
+if(currentCategory)showPackages(currentCategory);
 }
 
 function sendOrder(){
 const name=document.getElementById("customer").value.trim();
 const uid=document.getElementById("uid").value.trim();
+const server=document.getElementById("server").value;
 
-if(!name||!uid||!selected.length){
-alert("Please enter your name, UID and select packages!");
+if(!name||!uid||!cart.length){
+alert("Please enter your name, UID and select packages.");
 return;
 }
 
-const total=selected.reduce((s,p)=>s+p.price,0);
-const list=selected.map(p=>
-p.name+" - LKR "+p.price.toLocaleString("en-US")
-).join("\n");
+const total=cart.reduce((s,p)=>s+p.price,0);
+const list=cart.map(p=>p.name+" - LKR "+p.price.toLocaleString("en-US")).join("\n");
 
-const msg=
+const message=
 "🔥 PANCHA TOP UP ORDER\n\n"+
 "Name: "+name+"\n"+
-"Player UID: "+uid+"\n\n"+
+"Game: Free Fire\n"+
+"UID: "+uid+"\n"+
+"Server: "+server+"\n\n"+
 "PACKAGES:\n"+list+
 "\n\nTOTAL: LKR "+total.toLocaleString("en-US");
 
-window.open(
-"https://wa.me/94774480492?text="+encodeURIComponent(msg),
-"_blank"
-);
+window.open("https://wa.me/94774480492?text="+encodeURIComponent(message),"_blank");
 }
+
+const originalUpdate=updateCart;
+updateCart=function(){
+originalUpdate();
+};
+updateCart();
 </script>
 </body>
 </html>
